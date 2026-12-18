@@ -51,3 +51,5 @@
   .calc__pair { grid-template-columns: 1fr; }
   .calc__breakdown { grid-template-columns: 1fr; }
 }
+.calc-lead__next { margin-top: 0.5rem; font-size: 0.95rem; color: var(--ink-soft); }
+.calc-lead__next a { color: var(--accent-ink); font-weight: 500; }

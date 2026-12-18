@@ -115,7 +115,7 @@ const EstimateForm = () => {
                 <div className="calc-lead__done" role="status">
                   <div>
                     <strong>{state === 'success' ? 'Got it.' : 'Preview build: nothing was sent.'}</strong>
-                    <p>{state === 'success' ? 'We will email your estimate within one working day, and only follow up about this.' : 'This preview is not connected to the lead system yet.'}</p>
+                    <p>{state === 'success' ? 'We will email your estimate the same working day, and only follow up about this.' : 'This preview is not connected to the lead system yet.'}</p>
                   </div>
                 </div>
               ) : (

@@ -107,7 +107,7 @@ const PlatformsPage = () => {
         <div className="container apps-idea__grid">
           <div className="apps-idea__intro">
             <h2 className="reveal">Tell us your idea</h2>
-            <p className="reveal">A few lines is enough. Every platform is priced on its own, so we reply within two working days with questions and a rough range.</p>
+            <p className="reveal">A few lines is enough. We reply the same working day, and send a rough range within two. Fixed price for the agreed scope, and you click through the design before you pay for the build.</p>
             <div className="apps-idea__mascot reveal"><Mascot pose="arms" /></div>
           </div>
           <LeadForm

@@ -124,6 +124,7 @@ const SitesPage = () => {
             <ul>
               {siteOffer.includes.map((item) => <li key={item}><PiCheckBold aria-hidden="true" /> {item}</li>)}
             </ul>
+            <p className="sites-offer__why">How it costs {siteOffer.price}: one page, three ready designs and a set process, so your time goes into your words, not our setup. You see it and ask for changes before it goes live.</p>
             <p className="sites-offer__not">Not included: extra pages, a blog or an online shop, logo design, or writing all your copy from scratch. Need more? <Link to="/contact">Talk to us</Link>.</p>
           </div>
         </div>
@@ -186,7 +187,7 @@ const SitesPage = () => {
                     <Button href={PAYMENT_URL} target="_blank" rel="noreferrer">Pay {siteOffer.price} with Yoco</Button>
                   </>
                 ) : (
-                  <p>We will send your secure Yoco payment link and content checklist within one working day.</p>
+                  <p>We will send your secure Yoco payment link and content checklist the same working day.</p>
                 )}
               </div>
             </div>

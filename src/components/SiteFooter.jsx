@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { whatsappLink } from '../lib/whatsapp';
 import Button from './shell/Button';
 import Mascot from './Mascot';
 import { solutions } from '../content/site';
@@ -33,10 +34,10 @@ const SiteFooter = () => {
               ) : (
                 <>
                   <h2>Not sure what you need yet?</h2>
-                  <p>Tell us what you are trying to do, in your own words. We reply within one working day.</p>
+                  <p>Tell us what you are trying to do, in your own words. We reply the same working day.</p>
                   <div className="site-footer__cta-actions">
                     <Button to="/contact" size="lg">Start a project</Button>
-                    <Button href="mailto:hello@adakindigital.com" variant="ghost" size="lg">hello@adakindigital.com</Button>
+                    <Button href={whatsappLink(pathname === '/' ? 'home' : pathname.slice(1))} variant="ghost" size="lg" target="_blank" rel="noreferrer">WhatsApp us</Button>
                   </div>
                 </>
               )}

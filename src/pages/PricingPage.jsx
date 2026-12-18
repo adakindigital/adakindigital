@@ -43,7 +43,7 @@ const PricingPage = () => {
           <a href="#systems" className="price-door price-door--system reveal" style={{ '--index': 2 }}>
             <span className="price-door__what">A business system</span>
             <span className="price-door__figure">from {STARTING_PRICE}</span>
-            <span className="price-door__note">fixed price, paid in milestones</span>
+            <span className="price-door__note">fixed price, paid in milestones. See the design before you pay for the build</span>
             <span className="price-door__go">See the options <PiArrowRight aria-hidden="true" /></span>
           </a>
         </div>

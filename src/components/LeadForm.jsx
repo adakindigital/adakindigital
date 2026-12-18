@@ -5,6 +5,8 @@ import Field from './shell/Field';
 import Button from './shell/Button';
 import Mascot from './Mascot';
 import { getReferral } from '../lib/referral';
+import { whatsappLink } from '../lib/whatsapp';
+import { contact } from '../content/site';
 import '../pages/CalculatorPage.css';
 
 const LEAD_ENDPOINT = import.meta.env.VITE_LEAD_ENDPOINT;
@@ -68,8 +70,9 @@ const LeadForm = ({
       <div className="calc-lead__done calc-lead__done--mascot" role="status">
         <Mascot pose="thumbs" decorative className="calc-lead__done-mascot" />
         <div>
-          <strong>{state === 'success' ? 'Thanks, we have it.' : 'Preview build: nothing was sent.'}</strong>
-          <p>{state === 'success' ? 'We will be in touch within one working day.' : 'This preview is not connected to the lead system yet.'}</p>
+          <strong>{state === 'success' ? `Thanks${values.name.trim() ? `, ${values.name.trim().split(' ')[0]}` : ''}. We have it.` : 'Preview build: nothing was sent.'}</strong>
+          <p>{state === 'success' ? `Tyler or Papa will reply ${contact.replyPromise}, to ${values.email.trim()}.` : 'This preview is not connected to the lead system yet.'}</p>
+          {state === 'success' && <p className="calc-lead__next">In a hurry? <a href={whatsappLink(source.replace('website-', ''))} target="_blank" rel="noreferrer">WhatsApp us</a> and mention your name.</p>}
         </div>
       </div>
     );

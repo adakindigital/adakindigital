@@ -67,3 +67,4 @@
   .sites-designs, .sites-steps, .sites-offer__includes ul { grid-template-columns: 1fr; }
   .sites-offer__price { padding: 1.8rem; }
 }
+.sites-offer__why { margin-top: 1.4rem; padding: 1rem 1.2rem; border-radius: var(--radius-md); background: var(--surface-tint); color: var(--ink-soft); font-size: 0.95rem; line-height: 1.5; }

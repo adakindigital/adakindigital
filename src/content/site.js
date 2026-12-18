@@ -295,3 +295,19 @@ export const siteOffer = {
     'One round of changes',
   ],
 };
+
+// How people reach us. The WhatsApp number is a placeholder until Papa and Tyler
+// choose the business number (deck decision 3, 2026-12-19).
+export const contact = {
+  email: 'hello@adakindigital.com',
+  whatsapp: '27000000000',
+  whatsappIsPlaceholder: true,
+  replyPromise: 'the same working day',
+};
+
+// The two people a visitor deals with. Photos go in public/team/ once taken;
+// until then each card shows initials. Roles and lines to be confirmed with Papa and Tyler.
+export const founders = [
+  { name: 'Tyler Adams', initials: 'TA', role: 'Co-founder', line: 'Usually your first call. Scope, price and timelines.', photo: null },
+  { name: 'Papa Mabotja', initials: 'PM', role: 'Co-founder', line: 'Designs and builds what we ship. Ask him how it will work.', photo: null },
+];

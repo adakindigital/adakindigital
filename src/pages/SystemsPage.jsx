@@ -67,6 +67,7 @@ const FitsTabs = () => {
       </div>
       <div className="fits__panel" id="fit-panel" role="tabpanel" aria-labelledby={`fit-tab-${active}`} key={fit.company}>
         <div className="fits__about">
+          <p className="fits__example">Made-up example, not a client</p>
           <p className="fits__who">{fit.who}</p>
           <p className="fits__why">{fit.why}</p>
         </div>
