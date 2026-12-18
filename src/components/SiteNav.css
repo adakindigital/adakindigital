@@ -21,6 +21,9 @@
 .site-nav__menu-item strong { font-family: var(--font-heading); font-weight: 500; color: var(--ink); }
 .site-nav__menu-item span { font-size: 0.84rem; color: var(--muted); }
 .site-nav__menu-item:hover, .site-nav__menu-item.active { background: var(--surface-tint); }
+.site-nav__menu-row { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.4rem; padding: 0.6rem 0.4rem 0.2rem; border-top: 1px solid var(--line); }
+.site-nav__menu-row a { padding: 0.4rem 0.7rem; border-radius: var(--radius-pill); font-size: 0.88rem; color: var(--ink-soft); transition: background 0.2s ease, color 0.2s ease; }
+.site-nav__menu-row a:hover, .site-nav__menu-row a.active { background: var(--surface-tint); color: var(--ink); }
 .site-nav__toggle { display: none; margin-left: auto; background: var(--surface); border: 1px solid var(--line-strong); color: var(--ink); width: 44px; height: 44px; border-radius: var(--radius-pill); font-size: 1.2rem; align-items: center; justify-content: center; cursor: pointer; }
 .site-nav__mobile { display: none; }
 

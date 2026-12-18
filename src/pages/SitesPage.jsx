@@ -5,6 +5,7 @@ import PageHero from '../components/page/PageHero';
 import Field from '../components/shell/Field';
 import Button from '../components/shell/Button';
 import Mascot from '../components/Mascot';
+import { getReferral } from '../lib/referral';
 import { siteOffer } from '../content/site';
 import '../pages/CalculatorPage.css';
 import './SitesPage.css';
@@ -77,7 +78,7 @@ const SitesPage = () => {
       },
       source: 'website-sites',
       marketingConsent: { granted: false },
-      calculator: { kind: 'site-order', price: siteOffer.price, design: values.design, domain: values.domain.trim(), ref },
+      calculator: { kind: 'site-order', price: siteOffer.price, design: values.design, domain: values.domain.trim(), ref, referral: getReferral() },
     };
 
     if (!LEAD_ENDPOINT) {

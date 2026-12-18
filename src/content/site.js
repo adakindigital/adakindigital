@@ -242,6 +242,13 @@ export const fits = [
     fit: 'Standard system',
     why: 'Low volume and a team that likes control. They needed one price list and a proper approval step, not automation.',
     built: ['Quote form built on their own spreadsheet', 'Approval when the margin drops', 'Every quote tracked to accepted'],
+    // Who does each step: person, system or ai. Drawn as the diagram on /systems.
+    flow: [
+      { step: 'Request comes in', by: 'person' },
+      { step: 'Quote built from the price list', by: 'system' },
+      { step: 'Manager approves low margins', by: 'person' },
+      { step: 'Quote sent and tracked', by: 'system' },
+    ],
     result: 'Quotes out the same day',
   },
   {
@@ -250,6 +257,12 @@ export const fits = [
     fit: 'Hybrid',
     why: 'Volume was growing and two steps ate most of the time: retyping specs and chasing approvals. Only those two got automated.',
     built: ['Specs pulled from emails into the quote for a person to check', 'Approvals and reminders on WhatsApp', 'Weekly pipeline report sent by itself'],
+    flow: [
+      { step: 'Specs pulled from the email', by: 'system' },
+      { step: 'Estimator checks them', by: 'person' },
+      { step: 'Approval on WhatsApp', by: 'person' },
+      { step: 'Quote sent, report runs itself', by: 'system' },
+    ],
     result: 'Half the admin hours',
   },
   {
@@ -258,6 +271,12 @@ export const fits = [
     fit: 'AI-led',
     why: 'Most requests were simple repeat orders buried in a busy inbox. AI handles the routine ones and people handle the exceptions.',
     built: ['AI reads every request and drafts the quote', 'Routine repeat orders approved in one tap', 'Unclear or large requests routed to a senior estimator'],
+    flow: [
+      { step: 'AI reads the request', by: 'ai' },
+      { step: 'AI drafts the quote', by: 'ai' },
+      { step: 'Routine: one-tap approval', by: 'person' },
+      { step: 'Large or unclear: senior estimator', by: 'person' },
+    ],
     result: 'Routine quotes in under an hour',
   },
 ];

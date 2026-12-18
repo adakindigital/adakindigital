@@ -11,6 +11,7 @@ const SiteNav = () => {
   // The menu belongs to the page it was opened on, so navigating closes it.
   const [menuOpenOn, setMenuOpenOn] = useState(null);
   const isMenuOpen = menuOpenOn === pathname;
+  const inSystems = ['/systems', '/solutions', '/how-it-works', '/demo', '/calculator'].some((path) => pathname.startsWith(path));
 
   useEffect(() => {
     const sentinel = document.getElementById('scroll-sentinel');
@@ -34,27 +35,36 @@ const SiteNav = () => {
         </Link>
 
         <div className="site-nav__links">
+          <NavLink to="/sites" className="site-nav__link">Websites</NavLink>
+          <NavLink to="/apps" className="site-nav__link">Apps</NavLink>
           <div className="site-nav__dropdown">
-            <button className="site-nav__link site-nav__trigger" aria-haspopup="true">
-              Solutions <PiCaretDown aria-hidden="true" />
+            <button className={`site-nav__link site-nav__trigger ${inSystems ? 'active' : ''}`} aria-haspopup="true">
+              Business systems <PiCaretDown aria-hidden="true" />
             </button>
             <div className="site-nav__menu" role="menu">
+              <NavLink to="/systems" className="site-nav__menu-item" role="menuitem" end>
+                <strong>Overview</strong>
+                <span>How we take the manual work out</span>
+              </NavLink>
               {Object.values(solutions).map((solution) => (
                 <NavLink key={solution.slug} to={`/solutions/${solution.slug}`} className="site-nav__menu-item" role="menuitem">
                   <strong>{solution.label}</strong>
                   <span>{solution.audience}</span>
                 </NavLink>
               ))}
+              <div className="site-nav__menu-row">
+                <NavLink to="/how-it-works" role="menuitem">How it works</NavLink>
+                <NavLink to="/demo" role="menuitem">Live demo</NavLink>
+                <NavLink to="/calculator" role="menuitem">Cost calculator</NavLink>
+              </div>
             </div>
           </div>
-          <NavLink to="/how-it-works" className="site-nav__link">How it works</NavLink>
           <NavLink to="/pricing" className="site-nav__link">Pricing</NavLink>
-          <NavLink to="/demo" className="site-nav__link">Demo</NavLink>
           <NavLink to="/about" className="site-nav__link">About</NavLink>
         </div>
 
         <div className="site-nav__cta">
-          <Button to="/workflow-audit" size="sm">Book a Workflow Audit</Button>
+          <Button to="/contact" size="sm">Start a project</Button>
         </div>
 
         <button
@@ -68,19 +78,21 @@ const SiteNav = () => {
       </div>
 
       <div className="site-nav__mobile" aria-hidden={!isMenuOpen}>
-        <p className="site-nav__group">Solutions</p>
+        <p className="site-nav__group">What we build</p>
+        <NavLink to="/sites">Websites</NavLink>
+        <NavLink to="/apps">Apps</NavLink>
+        <NavLink to="/systems">Business systems</NavLink>
+        <p className="site-nav__group">Business systems</p>
         {Object.values(solutions).map((solution) => (
           <NavLink key={solution.slug} to={`/solutions/${solution.slug}`}>{solution.label}</NavLink>
         ))}
-        <p className="site-nav__group">Company</p>
         <NavLink to="/how-it-works">How it works</NavLink>
+        <NavLink to="/demo">Live demo</NavLink>
+        <p className="site-nav__group">Company</p>
         <NavLink to="/pricing">Pricing</NavLink>
-        <NavLink to="/calculator">Cost of Paper calculator</NavLink>
-        <NavLink to="/demo">Demo</NavLink>
-        <NavLink to="/insights">Insights</NavLink>
         <NavLink to="/about">About</NavLink>
-        <NavLink to="/contact">Contact</NavLink>
-        <Button to="/workflow-audit" size="lg">Book a Workflow Audit</Button>
+        <NavLink to="/insights">Insights</NavLink>
+        <Button to="/contact" size="lg">Start a project</Button>
       </div>
     </nav>
   );

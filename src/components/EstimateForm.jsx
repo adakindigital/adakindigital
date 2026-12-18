@@ -4,6 +4,7 @@ import { PiWarningCircleBold, PiSpinnerGap } from 'react-icons/pi';
 import Field from './shell/Field';
 import Button from './shell/Button';
 import Mascot from './Mascot';
+import { getReferral } from '../lib/referral';
 import { estimateQuestions, initialAnswers, estimateRange } from '../lib/estimate';
 import { formatRand } from '../lib/costModel';
 import './EstimateForm.css';
@@ -48,7 +49,7 @@ const EstimateForm = () => {
         ? { granted: true, wording: MARKETING_CONSENT_TEXT, wordingVersion: CONSENT_WORDING_VERSION }
         : { granted: false },
       source: 'website-estimate',
-      calculator: { kind: 'estimate', answers, range },
+      calculator: { kind: 'estimate', answers, range, referral: getReferral() },
     };
 
     if (!LEAD_ENDPOINT) {

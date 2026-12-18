@@ -1,277 +1,163 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import {
-  PiFileText, PiMicrosoftExcelLogo, PiEnvelopeSimple, PiWhatsappLogo, PiArrowRight, PiArrowUpRight,
-  PiCheckBold, PiXBold, PiSparkle,
+  PiArrowRight, PiArrowUpRight, PiChatCircleText, PiPencilSimpleLine, PiRocketLaunch, PiWrench,
+  PiFileText, PiMicrosoftExcelLogo, PiWhatsappLogo, PiCheckBold, PiSparkle,
 } from 'react-icons/pi';
 import Button from '../components/shell/Button';
 import Mascot from '../components/Mascot';
-import ProductDemo from '../components/ProductDemo';
-import { howItWorks, solutions, fits, fitsProblem, STARTING_PRICE, AUDIT_PRICE } from '../content/site';
+import { STARTING_PRICE, siteOffer } from '../content/site';
 import './HomePage.css';
 
-const sources = [
-  { icon: PiFileText, label: 'Paper forms' },
-  { icon: PiMicrosoftExcelLogo, label: 'Spreadsheets' },
-  { icon: PiEnvelopeSimple, label: 'The shared inbox' },
-  { icon: PiWhatsappLogo, label: 'WhatsApp groups' },
+const img = (path) => `${import.meta.env.BASE_URL}${path}`;
+
+const steps = [
+  { icon: PiChatCircleText, title: 'You tell us', body: 'A call or a short form. No tech words needed.' },
+  { icon: PiPencilSimpleLine, title: 'We design it', body: 'You see how it will look and work before we build.' },
+  { icon: PiRocketLaunch, title: 'We build and launch', body: 'Live on the web, in the app store, or on your team’s screens.' },
+  { icon: PiWrench, title: 'We keep it running', body: 'Hosting, updates and fixes, by the same people.' },
 ];
 
-const comparison = [
-  { row: 'Fits how you work', saas: 'You adapt to it', bespoke: 'Yes', adakin: 'Built around your process' },
-  { row: 'Upfront cost', saas: 'Low', bespoke: 'R250k and up', adakin: `From ${STARTING_PRICE.replace(',000', 'k')}, fixed` },
-  { row: 'First process live', saas: 'Days', bespoke: 'Months', adakin: '3 to 6 weeks' },
-  { row: 'Ongoing cost', saas: 'Per user, forever', bespoke: 'Retainer', adakin: 'Support sized to your system' },
-  { row: 'AI where it helps', saas: 'Their features', bespoke: 'Extra project', adakin: 'Built into your process' },
-  { row: 'You own it', saas: false, bespoke: true, adakin: true },
-];
+const BrowserFrame = ({ src, alt, url }) => (
+  <div className="frame-browser">
+    <div className="frame-browser__bar" aria-hidden="true"><span /><span /><span /><em>{url}</em></div>
+    <img src={src} alt={alt} loading="lazy" width="1280" height="800" />
+  </div>
+);
 
-const Cell = ({ value }) => {
-  if (value === true) return <PiCheckBold className="home-compare__yes" aria-label="Yes" />;
-  if (value === false) return <PiXBold className="home-compare__no" aria-label="No" />;
-  return value;
-};
+const PhoneFrame = ({ src, alt, className = '', priority = false }) => (
+  <div className={`frame-phone ${className}`}>
+    <img src={src} alt={alt} loading={priority ? 'eager' : 'lazy'} width="540" height="1187" />
+  </div>
+);
 
-const FitsTabs = () => {
-  const [active, setActive] = useState(1);
-  const fit = fits[active];
-
-  const onKey = (event) => {
-    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
-    const next = (active + (event.key === 'ArrowRight' ? 1 : fits.length - 1)) % fits.length;
-    setActive(next);
-    document.getElementById(`fit-tab-${next}`)?.focus();
-  };
-
-  return (
-    <div className="fits">
-      <div className="fits__tabs" role="tablist" aria-label="Three companies" onKeyDown={onKey}>
-        {fits.map((item, index) => (
-          <button
-            key={item.company}
-            id={`fit-tab-${index}`}
-            role="tab"
-            aria-selected={index === active}
-            aria-controls="fit-panel"
-            tabIndex={index === active ? 0 : -1}
-            className={`fits__tab ${index === active ? 'is-active' : ''}`}
-            onClick={() => setActive(index)}
-          >
-            <strong>{item.company}</strong>
-            <span>{item.fit}</span>
-          </button>
-        ))}
-      </div>
-      <div className="fits__panel" id="fit-panel" role="tabpanel" aria-labelledby={`fit-tab-${active}`} key={fit.company}>
-        <div className="fits__about">
-          <p className="fits__who">{fit.who}</p>
-          <p className="fits__why">{fit.why}</p>
+const HomePage = () => (
+  <>
+    <section className="land-hero">
+      <div className="container land-hero__grid">
+        <div className="land-hero__copy">
+          <h1>We build software.</h1>
+          <p>Websites, apps and business systems for South African people and companies, designed, built and looked after by one team.</p>
+          <div className="land-hero__actions">
+            <Button href="#build" size="lg">See what we build</Button>
+            <Button to="/contact" variant="ghost" size="lg">Tell us what you need</Button>
+          </div>
         </div>
-        <div className="fits__built">
-          <p className="fits__built-title">What we built</p>
-          <ul>
-            {fit.built.map((line, index) => <li key={line} style={{ '--index': index }}><PiCheckBold aria-hidden="true" /> {line}</li>)}
-          </ul>
-          <p className="fits__result">{fit.result}</p>
+
+        <div className="land-hero__stage" aria-hidden="true">
+          <div className="land-hero__backdrop" />
+          <div className="land-hero__browser"><BrowserFrame src={img('work/papamabotja.webp')} alt="" url="papamabotja.com" /></div>
+          <PhoneFrame src={img('work/davar-reader.webp')} alt="" className="land-hero__phone" priority />
+          <div className="land-hero__chip">
+            <PiCheckBold /> <span><strong>Quote approved</strong> R1,025,152</span>
+          </div>
+          <Mascot pose="hologram" priority decorative className="land-hero__mascot" />
         </div>
       </div>
-    </div>
-  );
-};
+    </section>
 
-const HomePage = () => {
-  const { quoting, applications, 'ai-automation': ai, operations } = solutions;
-
-  return (
-    <>
-      <section className="home-hero">
-        <div className="container home-hero__grid">
-          <div className="home-hero__copy">
-            <h1>We take the manual work out of how your business runs.</h1>
-            <p>Systems built around how your team already works, with AI doing the reading and drafting where it helps.</p>
-            <div className="home-hero__actions">
-              <Button to="/pricing#estimate" size="lg">Get a quick estimate</Button>
-              <Button to="/demo" variant="ghost" size="lg">Watch the demo</Button>
+    <section className="land-doors" id="build">
+      <div className="container">
+        <h2 className="reveal">What are you looking for?</h2>
+        <div className="doors">
+          <Link to="/sites" className="door door--site reveal">
+            <div className="door__visual">
+              <BrowserFrame src={img('work/papamabotja.webp')} alt="A personal website we built" url="papamabotja.com" />
             </div>
-          </div>
-          <div className="home-hero__stage">
-            <div className="home-hero__backdrop" aria-hidden="true" />
-            <div className="home-hero__demo"><ProductDemo variant="quoting" compact /></div>
-            <Mascot pose="point" priority className="home-hero__mascot" />
-          </div>
-        </div>
-      </section>
+            <div className="door__copy">
+              <h3>A website</h3>
+              <p>A proper home online for you or your small business, live in {siteOffer.delivery}.</p>
+              <div className="door__foot">
+                <span className="door__price">{siteOffer.price}, once-off</span>
+                <span className="door__go">Websites <PiArrowRight aria-hidden="true" /></span>
+              </div>
+            </div>
+          </Link>
 
-      <section className="home-converge">
-        <div className="container">
-          <div className="home-converge__band reveal">
-            <h2>Same steps. Same sign-offs. Without the retyping.</h2>
-            <div className="home-converge__flow">
-              <ul className="home-converge__sources">
-                {sources.map((source, index) => (
-                  <li key={source.label} style={{ '--index': index }}>
-                    <source.icon aria-hidden="true" />
-                    {source.label}
-                  </li>
-                ))}
+          <Link to="/apps" className="door door--app reveal" style={{ '--index': 1 }}>
+            <div className="door__visual door__visual--phones">
+              <PhoneFrame src={img('work/davar-scholar.webp')} alt="Davar's AI companion screen" className="door__phone door__phone--back" />
+              <PhoneFrame src={img('work/davar-reader.webp')} alt="Davar's Bible reader" className="door__phone" />
+            </div>
+            <div className="door__copy">
+              <h3>An app</h3>
+              <p>An idea you want people to download and use, on phones or the web. Like Davar, our own app on Google Play.</p>
+              <div className="door__foot">
+                <span className="door__price">Priced per project</span>
+                <span className="door__go">Apps <PiArrowRight aria-hidden="true" /></span>
+              </div>
+            </div>
+          </Link>
+
+          <Link to="/systems" className="door door--system reveal" style={{ '--index': 2 }}>
+            <div className="door__copy">
+              <h3>A system for your business</h3>
+              <p>For the paper forms, spreadsheets and WhatsApp groups your team runs on. Quotes, applications, job cards, with AI where it helps.</p>
+              <div className="door__foot">
+                <span className="door__price">From {STARTING_PRICE}</span>
+                <span className="door__go">Business systems <PiArrowRight aria-hidden="true" /></span>
+              </div>
+            </div>
+            <div className="door__visual door__visual--diagram" aria-hidden="true">
+              <ul className="mini-sources">
+                <li><PiFileText /> Paper forms</li>
+                <li><PiMicrosoftExcelLogo /> Spreadsheets</li>
+                <li><PiWhatsappLogo /> WhatsApp groups</li>
               </ul>
-              <PiArrowRight className="home-converge__arrow" aria-hidden="true" />
-              <div className="home-converge__system">
-                <span className="brand-mark" aria-hidden="true" />
-                <div>
-                  <strong>One system</strong>
-                  <span>Shaped to your workflow</span>
-                </div>
+              <span className="mini-arrow"><PiArrowRight /></span>
+              <div className="mini-system">
+                <span className="brand-mark" />
+                <strong>One system</strong>
+                <span><PiSparkle /> AI reads and drafts</span>
+                <span><PiCheckBold /> People approve</span>
               </div>
             </div>
-          </div>
+          </Link>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section className="home-fits">
-        <div className="container">
-          <div className="home-fits__head reveal">
-            <p className="section-label">{fitsProblem.label}</p>
-            <h2>{fitsProblem.title}</h2>
-            <p className="lede">{fitsProblem.intro}</p>
-          </div>
-          <div className="reveal"><FitsTabs /></div>
-          <p className="home-fits__note">Made-up companies to show the thinking. Yours gets designed the same way.</p>
-        </div>
-      </section>
-
-      <section className="home-solutions">
-        <div className="container">
-          <h2 className="reveal">Built for the processes that run your business.</h2>
-          <div className="bento">
-            <Link to={`/solutions/${quoting.slug}`} className="bento__cell bento__cell--quoting reveal">
-              <span className="bento__audience">{quoting.audience}</span>
-              <h3>{quoting.label}</h3>
-              <p>{quoting.headline}</p>
-              <div className="bento__quote" aria-hidden="true">
-                <div><span>Pipe and fittings</span><strong>R782,400</strong></div>
-                <div><span>Delivery, zone 3</span><strong>R18,500</strong></div>
-                <div><span>Your mark-up</span><strong>R224,252</strong></div>
-                <div className="is-flag">Discount applied: sent to a manager for approval</div>
-              </div>
-              <ol className="bento__flow" aria-label="Typical stages">
-                {quoting.flow.map((stage) => <li key={stage}>{stage}</li>)}
-              </ol>
-              <span className="bento__more">Explore quoting <PiArrowRight aria-hidden="true" /></span>
-            </Link>
-            <Link to={`/solutions/${applications.slug}`} className="bento__cell reveal" style={{ '--index': 1 }}>
-              <span className="bento__audience">{applications.audience}</span>
-              <h3>{applications.label}</h3>
-              <p>{applications.headline}</p>
-              <span className="bento__more">Explore applications <PiArrowRight aria-hidden="true" /></span>
-            </Link>
-            <Link to={`/solutions/${ai.slug}`} className="bento__cell bento__cell--ai reveal" style={{ '--index': 2 }}>
-              <PiSparkle className="bento__spark" aria-hidden="true" />
-              <span className="bento__audience">{ai.audience}</span>
-              <h3>{ai.label}</h3>
-              <p>{ai.headline}</p>
-              <div className="bento__handoff" aria-hidden="true">
-                <span>AI reads</span><span>AI drafts</span><span className="is-person">A person approves</span>
-              </div>
-              <span className="bento__more">Explore AI &amp; automation <PiArrowRight aria-hidden="true" /></span>
-            </Link>
-            <Link to={`/solutions/${operations.slug}`} className="bento__cell reveal" style={{ '--index': 3 }}>
-              <span className="bento__audience">{operations.audience}</span>
-              <h3>{operations.label}</h3>
-              <p>{operations.headline}</p>
-              <span className="bento__more">Explore job cards <PiArrowRight aria-hidden="true" /></span>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="home-steps">
-        <div className="container home-steps__grid">
-          <div className="home-steps__intro">
-            <h2 className="reveal">Map it. Build it. Run it.</h2>
-            <p className="lede reveal">One process first, live in weeks. The next one costs less, because the foundations are already there.</p>
-            <Button to="/how-it-works" variant="ghost">See the full process</Button>
-            <div className="home-steps__mascot reveal"><Mascot pose="hologram" /></div>
-          </div>
-          <ol className="home-steps__list">
-            {howItWorks.map((step, index) => (
-              <li key={step.name} className="home-step reveal">
-                <span className="home-step__num" aria-hidden="true">{index + 1}</span>
-                <div>
-                  <h3>{step.name} <span>{step.duration}</span></h3>
-                  <p>{step.body}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="home-proof">
-        <div className="container">
-          <h2 className="reveal">We run what we build.</h2>
-          <p className="lede reveal">Our own platforms are live with real users, and we keep them running. Your system gets the same team.</p>
-          <div className="home-proof__grid">
-            <a className="home-proof__card home-proof__card--davar reveal" href="https://davarapp.co.za" target="_blank" rel="noreferrer">
-              <img className="home-proof__mark home-proof__mark--app" src={`${import.meta.env.BASE_URL}products/davar-icon.webp`} alt="" width="96" height="96" />
-              <div>
-                <h3>Davar <PiArrowUpRight aria-hidden="true" /></h3>
-                <p>An AI Bible companion and teaching aid, live on Google Play. Built, launched and run end to end by Adakin.</p>
-              </div>
-            </a>
-            <Link className="home-proof__card reveal" to="/case-study/entryflow" style={{ '--index': 1 }}>
-              <img className="home-proof__mark" src={`${import.meta.env.BASE_URL}products/entryflow-logo.svg`} alt="" />
-              <div>
-                <h3>EntryFlow <PiArrowRight aria-hidden="true" /></h3>
-                <p>Event registration, check-in and surveys in one place, replacing the clipboard and the spreadsheet at the door.</p>
-              </div>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="home-compare">
-        <div className="container">
-          <h2 className="reveal">The fit of custom software, without the custom-software price.</h2>
-          <div className="home-compare__table reveal" role="table" aria-label="Comparison of software options">
-            <div className="home-compare__row home-compare__row--head" role="row">
-              <span role="columnheader"><span className="visually-hidden">Feature</span></span>
-              <span role="columnheader">Off-the-shelf software</span>
-              <span role="columnheader">Typical custom build</span>
-              <span role="columnheader" className="home-compare__adakin">Adakin</span>
+    <section className="land-work">
+      <div className="container land-work__grid">
+        <div className="land-work__copy">
+          <h2 className="reveal">Real work, live now</h2>
+          <a className="work-card reveal" href="https://davarapp.co.za" target="_blank" rel="noreferrer">
+            <img src={img('products/davar-icon.webp')} alt="" width="64" height="64" />
+            <div>
+              <h3>Davar <PiArrowUpRight aria-hidden="true" /></h3>
+              <p>A Bible app with an AI companion. Designed, built, launched and run by us.</p>
             </div>
-            {comparison.map((item) => (
-              <div key={item.row} className="home-compare__row" role="row">
-                <span role="rowheader">{item.row}</span>
-                <span role="cell" data-label="Off-the-shelf"><Cell value={item.saas} /></span>
-                <span role="cell" data-label="Custom build"><Cell value={item.bespoke} /></span>
-                <span role="cell" data-label="Adakin" className="home-compare__adakin"><Cell value={item.adakin} /></span>
-              </div>
-            ))}
-          </div>
+          </a>
+          <Link className="work-card reveal" to="/case-study/entryflow" style={{ '--index': 1 }}>
+            <img src={img('products/entryflow-logo.svg')} alt="" width="64" height="64" />
+            <div>
+              <h3>EntryFlow <PiArrowRight aria-hidden="true" /></h3>
+              <p>Event registration, check-in and surveys, replacing the clipboard at the door.</p>
+            </div>
+          </Link>
         </div>
-      </section>
+        <div className="land-work__phones reveal" aria-hidden="true">
+          <PhoneFrame src={img('work/davar-compare.webp')} alt="" className="land-work__phone land-work__phone--a" />
+          <PhoneFrame src={img('work/davar-lesson.webp')} alt="" className="land-work__phone land-work__phone--b frame-phone--short" />
+        </div>
+      </div>
+    </section>
 
-      <section className="home-price">
-        <div className="container">
-          <div className="home-price__band reveal">
-            <Mascot pose="palm" className="home-price__mascot" />
-            <div className="home-price__figure-wrap">
-              <p className="home-price__figure"><span>from</span> {STARTING_PRICE}</p>
-              <p className="home-price__note">A system built around your process. Fixed price, paid in milestones.</p>
-            </div>
-            <div className="home-price__side">
-              <p>See a price range in two minutes. When you are ready, a {AUDIT_PRICE} Workflow Audit gives you a fixed quote, credited in full to your build.</p>
-              <div className="home-price__actions">
-                <Button to="/pricing#estimate">Get a quick estimate</Button>
-                <Button to="/workflow-audit" variant="ghost">Book a Workflow Audit</Button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </>
-  );
-};
+    <section className="land-steps">
+      <div className="container">
+        <h2 className="reveal">How it works</h2>
+        <ol className="steps-line">
+          {steps.map((step, index) => (
+            <li key={step.title} className="steps-line__step reveal" style={{ '--index': index }}>
+              <span className="steps-line__icon" aria-hidden="true"><step.icon /></span>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  </>
+);
 
 export default HomePage;

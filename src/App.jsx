@@ -5,7 +5,10 @@ import SiteFooter from './components/SiteFooter';
 import ContactPopup from './components/ContactPopup';
 import { ContactProvider } from './context/ContactContext';
 import useReveal from './hooks/useReveal';
+import { captureReferral } from './lib/referral';
 import HomePage from './pages/HomePage';
+import SystemsPage from './pages/SystemsPage';
+import AppsPage from './pages/AppsPage';
 import HowItWorksPage from './pages/HowItWorksPage';
 import SolutionPage from './pages/SolutionPage';
 import PricingPage from './pages/PricingPage';
@@ -24,7 +27,8 @@ import NotFoundPage from './pages/NotFoundPage';
 import './index.css';
 
 function ScrollToTop() {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, search } = useLocation();
+  useEffect(() => { captureReferral(search, pathname); }, [search, pathname]);
   useEffect(() => {
     if (hash) {
       document.getElementById(hash.slice(1))?.scrollIntoView();
@@ -50,7 +54,10 @@ function AppContent() {
           <Route path="/how-it-works" element={<HowItWorksPage />} />
           <Route path="/solutions/:slug" element={<SolutionPage />} />
           <Route path="/pricing" element={<PricingPage />} />
+          <Route path="/systems" element={<SystemsPage />} />
+          <Route path="/apps" element={<AppsPage />} />
           <Route path="/sites" element={<SitesPage />} />
+          <Route path="/websites" element={<SitesPage />} />
           <Route path="/workflow-audit" element={<WorkflowAuditPage />} />
           <Route path="/calculator" element={<CalculatorPage />} />
           <Route path="/demo" element={<DemoPage />} />

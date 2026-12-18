@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
-import { PiCheckBold, PiPlusBold } from 'react-icons/pi';
+import { Link } from 'react-router-dom';
+import { PiCheckBold, PiPlusBold, PiArrowRight } from 'react-icons/pi';
 import PageHero from '../components/page/PageHero';
 import Button from '../components/shell/Button';
 import EstimateForm from '../components/EstimateForm';
-import Mascot from '../components/Mascot';
-import { entryOffers, pricingFaq, STARTING_PRICE } from '../content/site';
+import { entryOffers, pricingFaq, STARTING_PRICE, siteOffer } from '../content/site';
 import './pages.css';
 
 const orderedOffers = [...entryOffers].sort((a, b) => Number(Boolean(b.highlight)) - Number(Boolean(a.highlight)));
@@ -21,15 +21,38 @@ const PricingPage = () => {
   return (
     <>
       <PageHero
-        label={`Projects from ${STARTING_PRICE}`}
-        title="A fixed price, worked out for your process."
-        intro="Every system is shaped to the business it runs, so there is no one-size price list. Get a range in two minutes, then a fixed quote from the Workflow Audit. All prices exclude VAT."
-      >
-        <Button href="#estimate">Get a quick estimate</Button>
-        <Button to="/workflow-audit" variant="ghost">Book a Workflow Audit</Button>
-      </PageHero>
+        title="What things cost"
+        intro="Websites have one fixed price. Apps and business systems are priced per project, and you can see a range before you talk to anyone. Prices exclude VAT."
+        mascot="palm"
+      />
 
-      <section className="page-section">
+      <section className="page-section page-section--tight">
+        <div className="container price-doors">
+          <Link to="/sites" className="price-door reveal">
+            <span className="price-door__what">A website</span>
+            <span className="price-door__figure">{siteOffer.price}</span>
+            <span className="price-door__note">once-off, live in {siteOffer.delivery}</span>
+            <span className="price-door__go">Websites <PiArrowRight aria-hidden="true" /></span>
+          </Link>
+          <Link to="/apps#idea" className="price-door reveal" style={{ '--index': 1 }}>
+            <span className="price-door__what">An app</span>
+            <span className="price-door__figure">Quoted</span>
+            <span className="price-door__note">a rough range within two working days</span>
+            <span className="price-door__go">Tell us your idea <PiArrowRight aria-hidden="true" /></span>
+          </Link>
+          <a href="#systems" className="price-door price-door--system reveal" style={{ '--index': 2 }}>
+            <span className="price-door__what">A business system</span>
+            <span className="price-door__figure">from {STARTING_PRICE}</span>
+            <span className="price-door__note">fixed price, paid in milestones</span>
+            <span className="price-door__go">See the options <PiArrowRight aria-hidden="true" /></span>
+          </a>
+        </div>
+      </section>
+
+      <section className="page-section" id="systems">
+        <div className="container">
+          <h2 className="reveal pricing-systems__title">Business systems</h2>
+        </div>
         <div className="container pricing-ladder">
           {orderedOffers.map((offer, index) => (
             <article key={offer.name} className={`pricing-offer reveal ${offer.highlight ? 'pricing-offer--highlight' : ''}`} style={{ '--index': index }}>
@@ -74,18 +97,6 @@ const PricingPage = () => {
         </div>
       </section>
 
-      <section className="page-section page-section--tight">
-        <div className="container">
-          <div className="pricing-aside reveal">
-            <Mascot pose="point" />
-            <div className="pricing-aside__copy">
-              <h2>Just need a personal website?</h2>
-              <p>One page for your name or your brand. Fixed price, paid upfront, live in days.</p>
-            </div>
-            <Button to="/sites" variant="ghost">See personal websites</Button>
-          </div>
-        </div>
-      </section>
     </>
   );
 };

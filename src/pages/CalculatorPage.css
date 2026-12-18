@@ -37,6 +37,8 @@
 .calc-lead__done { display: flex; gap: 1rem; align-items: flex-start; padding: 1.5rem; border-radius: var(--radius-lg); border: 1px solid #b9e2c8; background: var(--success-soft); animation: hero-in 0.6s var(--ease-out-expo) both; }
 .calc-lead__done > svg { font-size: 1.8rem; color: var(--success); flex-shrink: 0; }
 .calc-lead__done strong { color: var(--ink); }
+.calc-lead__done--mascot { align-items: center; }
+.calc-lead__done-mascot { width: 72px; flex-shrink: 0; }
 .calc-lead__done p { color: var(--ink-soft); margin-top: 0.3rem; }
 .spin { animation: spin 0.9s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
