@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import {
-  PiArrowRight, PiArrowUpRight, PiChatCircleText, PiPencilSimpleLine, PiRocketLaunch, PiWrench,
+  PiArrowRight, PiChatCircleText, PiPencilSimpleLine, PiRocketLaunch, PiWrench,
   PiFileText, PiMicrosoftExcelLogo, PiWhatsappLogo, PiCheckBold, PiSparkle,
 } from 'react-icons/pi';
 import Button from '../components/shell/Button';
@@ -20,14 +20,14 @@ const steps = [
 
 const BrowserFrame = ({ src, alt, url }) => (
   <div className="frame-browser">
-    <div className="frame-browser__bar" aria-hidden="true"><span /><span /><span /><em>{url}</em></div>
+    <div className="frame-browser__bar" aria-hidden="true"><span /><span /><span />{url && <em>{url}</em>}</div>
     <img src={src} alt={alt} loading="lazy" width="1280" height="800" />
   </div>
 );
 
 const PhoneFrame = ({ src, alt, className = '', priority = false }) => (
   <div className={`frame-phone ${className}`}>
-    <img src={src} alt={alt} loading={priority ? 'eager' : 'lazy'} width="540" height="1187" />
+    <img src={src} alt={alt} loading={priority ? 'eager' : 'lazy'} width="540" height="1168" />
   </div>
 );
 
@@ -46,8 +46,8 @@ const HomePage = () => (
 
         <div className="land-hero__stage" aria-hidden="true">
           <div className="land-hero__backdrop" />
-          <div className="land-hero__browser"><BrowserFrame src={img('work/papamabotja.webp')} alt="" url="papamabotja.com" /></div>
-          <PhoneFrame src={img('work/davar-reader.webp')} alt="" className="land-hero__phone" priority />
+          <div className="land-hero__browser"><BrowserFrame src={img('work/thabang.webp')} alt="" /></div>
+          <PhoneFrame src={img('work/trinity-home-m.webp')} alt="" className="land-hero__phone" priority />
           <div className="land-hero__chip">
             <PiCheckBold /> <span><strong>Quote approved</strong> R1,025,152</span>
           </div>
@@ -62,7 +62,7 @@ const HomePage = () => (
         <div className="doors">
           <Link to="/sites" className="door door--site reveal">
             <div className="door__visual">
-              <BrowserFrame src={img('work/papamabotja.webp')} alt="A personal website we built" url="papamabotja.com" />
+              <BrowserFrame src={img('work/thabang.webp')} alt="The website we designed for therapist Thabang Mashigo" />
             </div>
             <div className="door__copy">
               <h3>A website</h3>
@@ -76,12 +76,12 @@ const HomePage = () => (
 
           <Link to="/apps" className="door door--app reveal" style={{ '--index': 1 }}>
             <div className="door__visual door__visual--phones">
-              <PhoneFrame src={img('work/davar-scholar.webp')} alt="Davar's AI companion screen" className="door__phone door__phone--back" />
-              <PhoneFrame src={img('work/davar-reader.webp')} alt="Davar's Bible reader" className="door__phone" />
+              <PhoneFrame src={img('work/trinity-sessions-m.webp')} alt="Trinity Healing Room's sessions, on a phone" className="door__phone door__phone--back" />
+              <PhoneFrame src={img('work/trinity-home-m.webp')} alt="Trinity Healing Room's booking platform, on a phone" className="door__phone" />
             </div>
             <div className="door__copy">
-              <h3>An app</h3>
-              <p>An idea you want people to download and use, on phones or the web. Like Davar, our own app on Google Play.</p>
+              <h3>An app or platform</h3>
+              <p>Something your customers sign in to, book and pay through. Like the booking platform we built and run for Trinity Healing Room.</p>
               <div className="door__foot">
                 <span className="door__price">Priced per project</span>
                 <span className="door__go">Apps <PiArrowRight aria-hidden="true" /></span>
@@ -121,13 +121,13 @@ const HomePage = () => (
       <div className="container land-work__grid">
         <div className="land-work__copy">
           <h2 className="reveal">Real work, live now</h2>
-          <a className="work-card reveal" href="https://davarapp.co.za" target="_blank" rel="noreferrer">
-            <img src={img('products/davar-icon.webp')} alt="" width="64" height="64" />
+          <Link className="work-card reveal" to="/apps#trinity">
+            <img src={img('work/trinity-mark.webp')} alt="" width="64" height="64" />
             <div>
-              <h3>Davar <PiArrowUpRight aria-hidden="true" /></h3>
-              <p>A Bible app with an AI companion. Designed, built, launched and run by us.</p>
+              <h3>Trinity Healing Room <PiArrowRight aria-hidden="true" /></h3>
+              <p>Bookings, payments and private video sessions for a wellness sanctuary for women in leadership.</p>
             </div>
-          </a>
+          </Link>
           <Link className="work-card reveal" to="/case-study/entryflow" style={{ '--index': 1 }}>
             <img src={img('products/entryflow-logo.svg')} alt="" width="64" height="64" />
             <div>
@@ -136,9 +136,9 @@ const HomePage = () => (
             </div>
           </Link>
         </div>
-        <div className="land-work__phones reveal" aria-hidden="true">
-          <PhoneFrame src={img('work/davar-compare.webp')} alt="" className="land-work__phone land-work__phone--a" />
-          <PhoneFrame src={img('work/davar-lesson.webp')} alt="" className="land-work__phone land-work__phone--b frame-phone--short" />
+        <div className="land-work__shots reveal" aria-hidden="true">
+          <div className="land-work__browser"><BrowserFrame src={img('work/trinity-home.webp')} alt="" url="trinityhealingroom.co.za" /></div>
+          <PhoneFrame src={img('work/trinity-sessions-m.webp')} alt="" className="land-work__phone" />
         </div>
       </div>
     </section>

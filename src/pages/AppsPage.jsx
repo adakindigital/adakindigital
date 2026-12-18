@@ -1,7 +1,6 @@
 import React from 'react';
-import { useSearchParams } from 'react-router-dom';
 import {
-  PiLightbulb, PiPencilSimpleLine, PiCode, PiStorefront, PiShieldCheck, PiArrowUpRight,
+  PiLightbulb, PiPencilSimpleLine, PiCode, PiStorefront, PiShieldCheck,
   PiDeviceMobile, PiBrowser, PiUserCircle, PiCreditCard, PiChartBar, PiSparkle,
 } from 'react-icons/pi';
 import Button from '../components/shell/Button';
@@ -10,7 +9,6 @@ import LeadForm from '../components/LeadForm';
 import './AppsPage.css';
 
 const img = (path) => `${import.meta.env.BASE_URL}${path}`;
-const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.adakindigital.davar';
 
 const journey = [
   { icon: PiLightbulb, title: 'Idea', body: 'We work out what the first version must do, and what can wait.' },
@@ -32,26 +30,24 @@ const included = [
 const stages = ['Just an idea', 'I have designs or a plan', 'Something already exists'];
 
 const AppsPage = () => {
-  const [params] = useSearchParams();
-  const fromDavar = params.get('ref') === 'davar';
-
   return (
     <>
       <section className="apps-hero">
         <div className="container apps-hero__grid">
           <div className="apps-hero__copy">
-            {fromDavar && <p className="section-label">From Davar? We built it.</p>}
-            <h1>Apps people actually use</h1>
-            <p>We design, build, launch and run mobile and web apps. Davar, our Bible app, is live on Google Play.</p>
+            <h1>Apps and platforms people actually use</h1>
+            <p>We design, build, launch and run the software your customers sign in to, on phones and on the web.</p>
             <div className="apps-hero__actions">
               <Button href="#idea" size="lg">Tell us your idea</Button>
-              <Button href="#davar" variant="ghost" size="lg">See Davar</Button>
+              <Button href="#trinity" variant="ghost" size="lg">See our work</Button>
             </div>
           </div>
-          <div className="apps-hero__phones" aria-hidden="true">
-            <div className="frame-phone apps-hero__phone apps-hero__phone--l"><img src={img('work/davar-scholar.webp')} alt="" width="540" height="1187" /></div>
-            <div className="frame-phone apps-hero__phone apps-hero__phone--c"><img src={img('work/davar-reader.webp')} alt="" width="540" height="1187" /></div>
-            <div className="frame-phone apps-hero__phone apps-hero__phone--r"><img src={img('work/davar-compare.webp')} alt="" width="540" height="1187" /></div>
+          <div className="apps-hero__stage" aria-hidden="true">
+            <div className="frame-browser apps-hero__browser">
+              <div className="frame-browser__bar"><span /><span /><span /><em>trinityhealingroom.co.za</em></div>
+              <img src={img('work/trinity-home.webp')} alt="" width="1280" height="800" />
+            </div>
+            <div className="frame-phone apps-hero__phone"><img src={img('work/trinity-sessions-m.webp')} alt="" width="540" height="1168" /></div>
           </div>
         </div>
       </section>
@@ -71,25 +67,24 @@ const AppsPage = () => {
         </div>
       </section>
 
-      <section className="apps-davar" id="davar">
-        <div className="container apps-davar__grid">
-          <div className="apps-davar__shots reveal" aria-hidden="true">
-            <div className="frame-phone frame-phone--short"><img src={img('work/davar-lesson.webp')} alt="" loading="lazy" width="540" height="1187" /></div>
-            <div className="frame-phone"><img src={img('work/davar-scholar.webp')} alt="" loading="lazy" width="540" height="1187" /></div>
-          </div>
-          <div className="apps-davar__copy reveal">
-            <img className="apps-davar__icon" src={img('products/davar-icon.webp')} alt="" width="72" height="72" />
-            <h2>Davar</h2>
-            <p>A Bible reader with an AI companion that answers questions in context, plus tools that turn a study into a lesson a teacher can present.</p>
-            <ul className="apps-davar__facts">
-              <li><strong>Live</strong> on Google Play</li>
-              <li><strong>Built</strong> by Adakin, design to launch</li>
-              <li><strong>Run</strong> by us: hosting, updates, support</li>
-            </ul>
-            <div className="apps-davar__links">
-              <Button href={PLAY_URL} variant="ghost" target="_blank" rel="noreferrer">Google Play <PiArrowUpRight aria-hidden="true" /></Button>
-              <Button href="https://davarapp.co.za" variant="link" target="_blank" rel="noreferrer">davarapp.co.za <PiArrowUpRight aria-hidden="true" /></Button>
+      <section className="apps-case" id="trinity">
+        <div className="container apps-case__grid">
+          <div className="apps-case__shots reveal">
+            <div className="frame-browser">
+              <div className="frame-browser__bar" aria-hidden="true"><span /><span /><span /><em>trinityhealingroom.co.za/services</em></div>
+              <img src={img('work/trinity-sessions.webp')} alt="Trinity Healing Room's sessions page, with prices per session" loading="lazy" width="1280" height="800" />
             </div>
+            <div className="frame-phone apps-case__phone"><img src={img('work/trinity-home-m.webp')} alt="Trinity Healing Room's homepage on a phone" loading="lazy" width="540" height="1168" /></div>
+          </div>
+          <div className="apps-case__copy reveal">
+            <img className="apps-case__icon" src={img('work/trinity-mark.webp')} alt="" width="72" height="72" />
+            <h2>Trinity Healing Room</h2>
+            <p>A booking platform for a wellness sanctuary for women in leadership. Members choose a session, pay online, and meet their practitioner on a private video call inside the platform.</p>
+            <ul className="apps-case__facts">
+              <li><strong>Bookings, payments and video</strong> in one place</li>
+              <li><strong>Three portals</strong> for members, practitioners and the admin team</li>
+              <li><strong>Run by us:</strong> hosting, updates and support</li>
+            </ul>
           </div>
         </div>
       </section>

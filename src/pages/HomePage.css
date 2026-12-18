@@ -40,8 +40,8 @@
 .door__visual .frame-browser { transform: translateY(6px); transition: transform 0.5s var(--ease-spring); }
 .door:hover .door__visual .frame-browser { transform: translateY(-4px); }
 .door__visual--phones { display: flex; justify-content: center; align-items: flex-start; }
-.door__phone { width: 42%; transition: transform 0.5s var(--ease-spring); }
-.door__phone--back { position: absolute; left: 50%; top: 3rem; width: 36%; transform: translateX(-112%) rotate(-6deg); opacity: 0.9; }
+.door__phone { position: relative; z-index: 1; width: 42%; transition: transform 0.5s var(--ease-spring); }
+.door__phone--back { position: absolute; z-index: 0; left: 50%; top: 3rem; width: 36%; transform: translateX(-112%) rotate(-6deg); opacity: 0.9; }
 .door:hover .door__phone:not(.door__phone--back) { transform: translateY(-8px); }
 .door:hover .door__phone--back { transform: translateX(-118%) rotate(-9deg); }
 .door__copy { display: flex; flex-direction: column; gap: 0.6rem; padding: 1.8rem 2rem 2rem; flex: 1; }
@@ -84,10 +84,9 @@
 .work-card h3 { display: flex; align-items: center; gap: 0.4rem; font-size: 1.2rem; }
 .work-card h3 svg { color: var(--accent-ink); }
 .work-card p { color: var(--ink-soft); font-size: 0.97rem; margin-top: 0.2rem; }
-.land-work__phones { position: relative; height: 520px; }
-.land-work__phone { position: absolute; width: 44%; }
-.land-work__phone--a { left: 8%; top: 0; transform: rotate(-5deg); }
-.land-work__phone--b { right: 8%; top: 9%; transform: rotate(5deg); }
+.land-work__shots { position: relative; padding: 0 12% 3rem 0; }
+.land-work__browser { transform: rotate(-1.5deg); }
+.land-work__phone { position: absolute; right: 0; bottom: 0; width: 30%; transform: rotate(4deg); }
 
 /* How it works, drawn as a line of steps */
 .land-steps { padding: clamp(64px, 9vw, 112px) 0; }
@@ -116,7 +115,6 @@
   .door__visual--diagram { grid-template-columns: 1fr; padding: 1.5rem; }
   .mini-arrow { transform: rotate(90deg); justify-self: center; }
   .land-work__grid { grid-template-columns: 1fr; }
-  .land-work__phones { height: 380px; }
   .steps-line { grid-template-columns: 1fr 1fr; row-gap: 2rem; }
   .steps-line::before { display: none; }
 }
