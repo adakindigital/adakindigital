@@ -9,6 +9,7 @@ import HomePage from './pages/HomePage';
 import HowItWorksPage from './pages/HowItWorksPage';
 import SolutionPage from './pages/SolutionPage';
 import PricingPage from './pages/PricingPage';
+import SitesPage from './pages/SitesPage';
 import WorkflowAuditPage from './pages/WorkflowAuditPage';
 import CalculatorPage from './pages/CalculatorPage';
 import DemoPage from './pages/DemoPage';
@@ -49,6 +50,7 @@ function AppContent() {
           <Route path="/how-it-works" element={<HowItWorksPage />} />
           <Route path="/solutions/:slug" element={<SolutionPage />} />
           <Route path="/pricing" element={<PricingPage />} />
+          <Route path="/sites" element={<SitesPage />} />
           <Route path="/workflow-audit" element={<WorkflowAuditPage />} />
           <Route path="/calculator" element={<CalculatorPage />} />
           <Route path="/demo" element={<DemoPage />} />

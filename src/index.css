@@ -1,323 +1,153 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap');
+@import '@fontsource-variable/outfit';
+@import '@fontsource-variable/inter';
 
+/*
+  Adakin light system.
+  One accent: brand cyan. Fills use --accent, text uses --accent-ink (AA on white).
+  Radii: cards 18px, inputs 12px, buttons and chips full pill.
+  The mascot only appears on this light canvas; dark is kept for product UI inside the demo.
+*/
 :root {
-  /* Brand Palette */
-  --color-primary: #49c6e5;
-  --color-primary-light: #54defd;
+  --canvas: #f4f7f8;
+  --surface: #ffffff;
+  --surface-tint: #e9f3f6;
+  --ink: #0d1b21;
+  --ink-soft: #2d3e46;
+  --muted: #566a73;
+  --line: #dbe4e7;
+  --line-strong: #c3d1d6;
 
-  /* Status Colors */
-  --status-live: #22c55e;
-  --status-beta: #f59e0b;
-  --status-dev: #3b82f6;
+  --accent: #49c6e5;
+  --accent-deep: #1aa7cc;
+  --accent-ink: #07728f;
+  --accent-soft: #dbf3f9;
 
-  --bg-dark: #071013;
-  --bg-card: #0a1418;
-  --bg-light: #fffbfa;
+  --success: #157a3f;
+  --success-soft: #e3f5ea;
+  --warning: #a45a06;
+  --warning-soft: #fdf1df;
+  --danger: #b42318;
 
-  --text-primary: #fffbfa;
-  --text-secondary: #889096;
-  --text-dark: #333745;
+  --font-heading: 'Outfit Variable', 'Outfit', system-ui, sans-serif;
+  --font-body: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
 
-  --border-color: rgba(73, 198, 229, 0.15);
-  --border-glow: rgba(73, 198, 229, 0.5);
-  --border-subtle: rgba(255, 255, 255, 0.08);
-
-  /* Typography */
-  --font-heading: 'Outfit', sans-serif;
-  --font-body: 'Inter', sans-serif;
-  --font-mono: 'Space Mono', monospace;
-
-  /* Shape and spacing */
-  --radius-sm: 6px;
-  --radius-md: 10px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
   --radius-lg: 18px;
+  --radius-xl: 28px;
   --radius-pill: 999px;
-  --space-section: clamp(80px, 11vw, 140px);
+  --space-section: clamp(72px, 10vw, 128px);
+  --shadow-card: 0 1px 0 rgba(13, 52, 66, 0.04), 0 18px 40px -28px rgba(13, 52, 66, 0.28);
+  --shadow-lift: 0 1px 0 rgba(13, 52, 66, 0.05), 0 28px 60px -30px rgba(13, 52, 66, 0.38);
 
-  /* Workflow states */
-  --state-paper: #d9c7a3;
-  --state-warning: #f59e0b;
-  --state-approved: #22c55e;
-
-  /* Animation */
   --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
   --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Older pages (EntryFlow case study, coming soon, contact popup) read these names. */
+  --bg-dark: var(--canvas);
+  --bg-card: var(--surface);
+  --bg-light: var(--surface);
+  --text-primary: var(--ink);
+  --text-secondary: var(--muted);
+  --text-dark: var(--ink);
+  --border-subtle: var(--line);
+  --border-color: var(--line-strong);
+  --border-glow: var(--accent);
+  --color-primary: var(--accent-ink);
+  --color-primary-light: var(--accent-ink);
+  --status-live: var(--success);
+  --status-beta: var(--warning);
+  --status-dev: var(--accent-ink);
+  --state-paper: #9c7b45;
+  --state-warning: var(--warning);
+  --state-approved: var(--success);
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
 
 body {
-  background-color: var(--bg-dark);
-  color: var(--text-primary);
+  background: var(--canvas);
+  color: var(--ink);
   font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
-::selection {
-  background: rgba(73, 198, 229, 0.3);
-  color: var(--text-primary);
+::selection { background: var(--accent-soft); color: var(--ink); }
+
+a { color: inherit; text-decoration: none; transition: color 0.2s ease; }
+ul, ol { list-style: none; }
+img { max-width: 100%; }
+button { font: inherit; }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  text-wrap: balance;
 }
 
-a {
-  text-decoration: none;
-  color: inherit;
-  transition: color 0.2s ease;
-}
+h1 { font-size: clamp(2.5rem, 5.2vw, 4.25rem); letter-spacing: -0.035em; }
+h2 { font-size: clamp(2rem, 3.6vw, 3rem); margin-bottom: 1rem; }
+h3 { font-size: 1.3rem; font-weight: 500; }
 
-ul {
-  list-style: none;
-}
+p { color: var(--muted); text-wrap: pretty; }
 
-/* Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
+:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 3px; border-radius: 4px; }
 
-::-webkit-scrollbar-track {
-  background: var(--bg-dark);
-}
+.container { max-width: 1240px; margin: 0 auto; padding: 0 2rem; }
 
-::-webkit-scrollbar-thumb {
-  background: #1a262b;
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-primary);
-}
-
-/* Utilities */
-.container {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 0 2rem;
-}
-
-.section {
-  padding: 120px 0;
-  position: relative;
-}
-
-.text-gradient {
-  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  display: inline-block;
-}
-
-.accent-text {
-  color: var(--color-primary);
-}
-
-.mono-text {
-  font-family: var(--font-mono);
-}
-
-/* Section Label - Industrial Editorial Style */
+/* The one small label style. Used sparingly: a few sections per page at most. */
 .section-label {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  color: var(--text-secondary);
-  margin-bottom: 1rem;
-}
-
-/* Status Badges */
-.status-badge {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.375rem 0.75rem;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  border-radius: 4px;
-  border: 1px solid;
-}
-
-.status-badge::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: currentColor;
-}
-
-.status-badge {
-  cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.status-badge:hover {
-  transform: scale(1.05);
-}
-
-.status-badge:active {
-  transform: scale(0.98);
-}
-
-.status-live {
-  color: var(--status-live);
-  border-color: rgba(34, 197, 94, 0.3);
-  background: rgba(34, 197, 94, 0.1);
-}
-
-.status-beta {
-  color: var(--status-beta);
-  border-color: rgba(245, 158, 11, 0.3);
-  background: rgba(245, 158, 11, 0.1);
-}
-
-.status-dev {
-  color: var(--status-dev);
-  border-color: rgba(59, 130, 246, 0.3);
-  background: rgba(59, 130, 246, 0.1);
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
   font-family: var(--font-heading);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--accent-ink);
+  margin-bottom: 0.9rem;
 }
 
-h1 {
-  font-size: clamp(3rem, 8vw, 6.5rem);
-}
+.lede { font-size: 1.125rem; color: var(--muted); max-width: 60ch; }
 
-h2 {
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
-  margin-bottom: 2rem;
-}
+.app { min-height: 100dvh; display: flex; flex-direction: column; }
+.app > main { flex: 1; }
 
-p {
-  line-height: 1.6;
-  color: var(--text-secondary);
-}
+#scroll-sentinel { position: absolute; top: 0; left: 0; height: 24px; width: 1px; pointer-events: none; }
 
-/* Buttons */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem 2.5rem;
-  font-family: var(--font-heading);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  border: 1px solid var(--color-primary);
-  color: var(--color-primary);
-  background: transparent;
-  transition: all 0.3s var(--ease-out-expo);
-  cursor: pointer;
-  position: relative;
-  overflow: hidden;
-  border-radius: 4px;
+/* Scroll reveal. Motivation: sections arrive in reading order. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo); transition-delay: calc(var(--index, 0) * 70ms); }
+  .reveal.is-visible { opacity: 1; transform: none; }
 }
-
-/* Fill effect */
-.btn::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: var(--color-primary);
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.3s var(--ease-out-expo);
-  z-index: -1;
-}
-
-.btn:hover::before {
-  transform: scaleX(1);
-  transform-origin: left;
-}
-
-.btn:hover {
-  color: var(--bg-dark);
-}
-
-.btn-primary {
-  background: var(--color-primary);
-  color: var(--bg-dark);
-  border-color: var(--color-primary);
-}
-
-.btn-primary:hover {
-  background: transparent;
-  color: var(--color-primary);
-}
-
-.btn-primary::before {
-  background: var(--bg-dark);
-  /* Invert for primary */
-}
-
-/* Glassmorphism Helper */
-.glass-panel {
-  background: rgba(255, 255, 255, 0.02);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-/* Footer */
-.footer {
-  padding: 4rem 0;
-  text-align: center;
-  border-top: 1px solid var(--border-subtle);
-  background: var(--bg-dark);
-}
-
-.footer p {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.02em;
-  opacity: 0.5;
-}
-
-/* Page Transitions */
-.app {
-  opacity: 1;
-  animation: fadeIn 0.5s ease;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo); }
-.reveal.is-visible { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
-  * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
 }
 
 @media (max-width: 640px) {
-  .container { padding: 0 1rem; }
+  .container { padding: 0 1.15rem; }
 }
-#scroll-sentinel { position: absolute; top: 0; left: 0; height: 24px; width: 1px; pointer-events: none; }
+
+/* Legacy classes still used by the EntryFlow case study and the coming-soon page. */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.85rem 1.6rem; border-radius: var(--radius-pill); border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font-family: var(--font-heading); font-weight: 500; cursor: pointer; transition: transform 0.25s var(--ease-out-expo), border-color 0.2s ease; }
+.btn:hover { transform: translateY(-2px); border-color: var(--ink); }
+.btn-primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+.mono-text { font-family: var(--font-mono); }
+.accent-text { color: var(--accent-ink); }
+.status-badge { display: inline-flex; align-items: center; padding: 0.3rem 0.75rem; font-size: 0.75rem; font-weight: 500; border-radius: var(--radius-pill); border: 1px solid currentColor; }
+.status-live { color: var(--success); background: var(--success-soft); }
+.status-beta { color: var(--warning); background: var(--warning-soft); }
+.status-dev { color: var(--accent-ink); background: var(--accent-soft); }

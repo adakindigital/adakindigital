@@ -7,6 +7,7 @@ import './pages.css';
 const tabs = [
   { id: 'quoting', label: 'Quoting and approvals' },
   { id: 'applications', label: 'Applications and payments' },
+  { id: 'ai', label: 'Quoting with AI' },
 ];
 
 const DemoPage = () => {
@@ -17,6 +18,7 @@ const DemoPage = () => {
       <PageHero
         title="Watch a process run end to end."
         intro="Live walkthroughs on demo data. Pick a workflow, then click through the steps or let it play."
+        mascot="point"
       />
       <section className="page-section">
         <div className="container demo-page">

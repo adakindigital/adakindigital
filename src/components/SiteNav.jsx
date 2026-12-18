@@ -5,8 +5,6 @@ import Button from './shell/Button';
 import { solutions } from '../content/site';
 import './SiteNav.css';
 
-const logoSrc = `${import.meta.env.BASE_URL}adakin-logo.svg`;
-
 const SiteNav = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const { pathname } = useLocation();
@@ -31,8 +29,8 @@ const SiteNav = () => {
     <nav className={`site-nav ${isScrolled ? 'site-nav--scrolled' : ''} ${isMenuOpen ? 'site-nav--open' : ''}`}>
       <div className="container site-nav__inner">
         <Link to="/" className="site-nav__logo" aria-label="Adakin Digital home">
-          <img src={logoSrc} alt="" />
-          <span>Adakin</span>
+          <span className="brand-mark" aria-hidden="true" />
+          <span>Adakin Digital</span>
         </Link>
 
         <div className="site-nav__links">
@@ -51,8 +49,7 @@ const SiteNav = () => {
           </div>
           <NavLink to="/how-it-works" className="site-nav__link">How it works</NavLink>
           <NavLink to="/pricing" className="site-nav__link">Pricing</NavLink>
-          <NavLink to="/calculator" className="site-nav__link">Cost of Paper</NavLink>
-          <NavLink to="/insights" className="site-nav__link">Insights</NavLink>
+          <NavLink to="/demo" className="site-nav__link">Demo</NavLink>
           <NavLink to="/about" className="site-nav__link">About</NavLink>
         </div>
 
@@ -71,11 +68,11 @@ const SiteNav = () => {
       </div>
 
       <div className="site-nav__mobile" aria-hidden={!isMenuOpen}>
-        <p className="section-label">Solutions</p>
+        <p className="site-nav__group">Solutions</p>
         {Object.values(solutions).map((solution) => (
           <NavLink key={solution.slug} to={`/solutions/${solution.slug}`}>{solution.label}</NavLink>
         ))}
-        <p className="section-label">Company</p>
+        <p className="site-nav__group">Company</p>
         <NavLink to="/how-it-works">How it works</NavLink>
         <NavLink to="/pricing">Pricing</NavLink>
         <NavLink to="/calculator">Cost of Paper calculator</NavLink>

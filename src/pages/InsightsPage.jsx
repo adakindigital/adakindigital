@@ -18,7 +18,7 @@ const InsightsPage = () => (
     <section className="page-section">
       <div className="container insights">
         <Link to="/insights/outgrown-spreadsheets" className="insights__feature reveal">
-          <span className="insights__meta">Self-check · 4 minute read</span>
+          <span className="insights__meta">A 4-minute self-check</span>
           <h2>6 signs your business has outgrown paper and spreadsheets</h2>
           <p>Three or more of these, and your process is doing work a system should be doing. Written for South African businesses, with the POPIA angle included.</p>
           <span className="insights__more">Read the checklist <PiArrowRight aria-hidden="true" /></span>

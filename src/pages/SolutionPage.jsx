@@ -7,7 +7,7 @@ import ProductDemo from '../components/ProductDemo';
 import { solutions } from '../content/site';
 import './pages.css';
 
-const demoFor = { quoting: 'quoting', applications: 'applications', operations: 'quoting' };
+const demoFor = { quoting: 'quoting', applications: 'applications', 'ai-automation': 'ai', operations: 'quoting' };
 
 const SolutionPage = () => {
   const { slug } = useParams();
@@ -16,9 +16,9 @@ const SolutionPage = () => {
 
   return (
     <>
-      <PageHero label={solution.audience} title={solution.headline} intro={solution.intro}>
+      <PageHero label={solution.audience} title={solution.headline} intro={solution.intro} mascot={slug === 'ai-automation' ? 'hologram' : undefined}>
         <Button to="/workflow-audit">Book a Workflow Audit</Button>
-        <Button to="/calculator" variant="ghost">What is paper costing you?</Button>
+        <Button to="/pricing#estimate" variant="ghost">Get a quick estimate</Button>
       </PageHero>
 
       <section className="page-section">
@@ -38,12 +38,13 @@ const SolutionPage = () => {
         </div>
       </section>
 
-      <section className="page-section page-section--card">
+      <section className="page-section page-section--tint">
         <div className="container solution-demo">
           <div className="solution-demo__text reveal">
-            <h2>See it run.</h2>
+            <h2>See it run</h2>
             <p className="page-lede">A walkthrough on demo data. Click any step, or let it play.</p>
             {slug === 'operations' && <p className="page-note">Shown with the quoting flow. Job cards follow the same capture, sign-off and approval pattern.</p>}
+            {slug === 'ai-automation' && <p className="page-note">Shown on a quoting process. The same pattern works for applications, claims, orders and support requests: AI reads and drafts, a person approves.</p>}
           </div>
           <div className="reveal"><ProductDemo variant={demoFor[slug]} /></div>
         </div>
@@ -51,7 +52,7 @@ const SolutionPage = () => {
 
       <section className="page-section">
         <div className="container">
-          <h2 className="reveal">Your stages, in your order.</h2>
+          <h2 className="reveal">Your stages, in your order</h2>
           <ol className="solution-flow reveal">
             {solution.flow.map((stage, index) => (
               <li key={stage} style={{ '--index': index }}><span>{stage}</span></li>

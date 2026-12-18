@@ -15,7 +15,8 @@ const WorkflowAuditPage = () => (
     <PageHero
       label="R6,500 fixed, credited to your build"
       title="Know exactly what your process costs, and what fixing it would take."
-      intro="Two working sessions over one to two weeks. The result is useful even if you never build with us. If you do, within 60 days, the full fee comes off your build."
+      intro="Two working sessions over one to two weeks. Useful even if you never build with us, and the full fee comes off your build if you do."
+      mascot="palm"
     />
 
     <section className="page-section">
@@ -30,12 +31,12 @@ const WorkflowAuditPage = () => (
       </div>
     </section>
 
-    <section className="page-section page-section--card" id="book">
+    <section className="page-section page-section--tint" id="book">
       <div className="container calc-lead__inner">
         <div className="reveal">
           <h2>Book your audit</h2>
           <p className="page-lede">Tell us a little about the process. We reply within one working day to agree dates, on-site or online, and send the invoice.</p>
-          <p className="page-note">Already know you want to go ahead? Ask about a 30-day pilot on your real data. You pay the first month's fee, and the setup only if you continue.</p>
+          <p className="page-note">Already know you want to go ahead? Ask about starting with a small first phase on your real data, so you see it working before you commit to more.</p>
         </div>
         <LeadForm source="website-audit" submitLabel="Request my audit" />
       </div>

@@ -4,7 +4,7 @@ import { PiCheckCircleBold, PiWarningCircleBold, PiSpinnerGap } from 'react-icon
 import PageHero from '../components/page/PageHero';
 import Field from '../components/shell/Field';
 import Button from '../components/shell/Button';
-import { calculateCost, formatRand, formatNumber, STARTER_SETUP, STARTER_MONTHLY } from '../lib/costModel';
+import { calculateCost, formatRand, formatNumber, STARTER_SETUP } from '../lib/costModel';
 import './CalculatorPage.css';
 
 const processTypes = [
@@ -180,8 +180,8 @@ const CalculatorPage = () => {
                   <p className="calc__saving">{formatRand(result.annualSaving)} <span>saved a year</span></p>
                   <p className="calc__payback">
                     {result.paybackMonths
-                      ? `A Starter system (about ${formatRand(STARTER_SETUP)} setup and ${formatRand(STARTER_MONTHLY)} a month) would pay for itself in roughly ${Math.ceil(result.paybackMonths)} months.`
-                      : 'At these numbers the saving would not yet cover a Starter system. A Workflow Audit can show whether a smaller scope makes sense.'}
+                      ? `A typical first system (about ${formatRand(STARTER_SETUP)}) would pay for itself in roughly ${Math.ceil(result.paybackMonths)} months.`
+                      : 'At these numbers the saving would not yet cover a typical first system. A Workflow Audit can show whether a smaller scope makes sense.'}
                   </p>
                 </div>
               </>
@@ -220,7 +220,7 @@ const CalculatorPage = () => {
                 <span>{MARKETING_CONSENT_TEXT}</span>
               </label>
               {submitState === 'error' && (
-                <p className="calc-lead__error" role="alert"><PiWarningCircleBold aria-hidden="true" /> That did not go through. Try again, or email hello@adakindigital.co.za.</p>
+                <p className="calc-lead__error" role="alert"><PiWarningCircleBold aria-hidden="true" /> That did not go through. Try again, or email hello@adakindigital.com.</p>
               )}
               <Button type="submit" disabled={submitState === 'submitting'}>
                 {submitState === 'submitting' ? <><PiSpinnerGap className="spin" aria-hidden="true" /> Sending</> : 'Email me the breakdown'}

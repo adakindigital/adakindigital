@@ -167,4 +167,87 @@ export const demos = {
       },
     ],
   },
+  ai: {
+    product: 'Quotes with AI',
+    company: 'Karoo Fabrication (demo)',
+    reference: 'Q-2027-0163',
+    steps: [
+      {
+        title: 'Request arrives',
+        caption: 'A request for a quote lands in the shared inbox, with a drawing attached.',
+        panel: {
+          type: 'form',
+          rows: [
+            ['From', 'procurement@vaalwater.demo'],
+            ['Subject', 'RFQ: pipe for the Sebokeng line'],
+            ['Attachment', 'Drawing-SB-07.pdf'],
+            ['Received', 'Tue 07:42'],
+          ],
+        },
+      },
+      {
+        title: 'AI reads it',
+        caption: 'The email and the drawing are read for you. Anything unclear is flagged for a person.',
+        panel: {
+          type: 'table',
+          columns: ['Field', 'Read as', 'Sure?', ''],
+          rows: [
+            ['Product', 'PE100 pressure pipe', 'High', '✓'],
+            ['Class / diameter', 'PN16 · 160 mm', 'High', '✓'],
+            ['Length', '600 m', 'High', '✓'],
+            ['Delivery', 'Sebokeng, 10 days', 'Check', '?'],
+          ],
+          totals: [
+            ['Fields read', '4 of 4'],
+            ['Flagged for a person', '1'],
+          ],
+        },
+      },
+      {
+        title: 'Quote drafted',
+        caption: 'Your rate table and mark-ups build the price. The AI drafts, it never sends.',
+        panel: {
+          type: 'adjust',
+          field: 'Delivery zone',
+          before: 'Unclear',
+          after: 'Zone 2',
+          metric: 'Draft total',
+          metricBefore: 'R412,380',
+          threshold: 'A person approves every quote before it goes out',
+        },
+      },
+      {
+        title: 'Estimator approves',
+        caption: 'The estimator checks the flagged field and the drawing, then signs off.',
+        panel: {
+          type: 'approval',
+          approver: 'Estimator',
+          note: 'Delivery zone confirmed with the client. Approved as drafted.',
+        },
+      },
+      {
+        title: 'Sent the same morning',
+        caption: 'Your template, your terms, sent from one place with a full history.',
+        panel: {
+          type: 'send',
+          document: 'Q-2027-0163.pdf',
+          to: 'procurement@vaalwater.demo',
+        },
+      },
+      {
+        title: 'Half an hour, not three days',
+        caption: 'The reading and retyping is done for you. People spend their time on the decisions.',
+        panel: {
+          type: 'timeline',
+          events: [
+            ['Received', 'Tue 07:42'],
+            ['Read', 'Tue 07:43'],
+            ['Drafted', 'Tue 07:44'],
+            ['Approved', 'Tue 08:10'],
+            ['Sent', 'Tue 08:11'],
+          ],
+        },
+      },
+    ],
+  },
 };

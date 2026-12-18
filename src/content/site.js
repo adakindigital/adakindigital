@@ -1,7 +1,7 @@
 export const promises = [
   {
     title: 'Your workflow, not ours',
-    body: 'We digitise how you already work. Your team recognises it on day one, so there is nothing to retrain.',
+    body: 'We build around how your team already works. They recognise it on day one, so there is nothing to retrain.',
   },
   {
     title: 'One source of truth',
@@ -13,7 +13,7 @@ export const promises = [
   },
   {
     title: 'Start small, own it',
-    body: 'One process first, at a fixed price, with a monthly payment option. The system is yours.',
+    body: 'One process first, at a fixed price. Add the next one when the first is paying its way. The system is yours.',
   },
 ];
 
@@ -28,13 +28,13 @@ export const howItWorks = [
     step: '02',
     name: 'Build',
     duration: '3-6 weeks',
-    body: 'We assemble your system from our tested core modules and build only the parts that are unique to you. Same steps, same sign-offs, without the retyping.',
+    body: 'We assemble your system from our tested core modules and build only the parts that are unique to you. Where it helps, AI takes on the reading, sorting and drafting. Same steps, same sign-offs, without the retyping.',
   },
   {
     step: '03',
     name: 'Run',
-    duration: 'Monthly',
-    body: 'Hosting, backups, security updates, POPIA housekeeping and support for one flat monthly fee. Not per user. Add the next process when you are ready.',
+    duration: 'After launch',
+    body: 'We host, back up, secure and support what we build, so it keeps working. Support is priced in your proposal, sized to your system. Add the next process when you are ready.',
   },
 ];
 
@@ -81,6 +81,27 @@ export const solutions = {
     ],
     flow: ['Apply', 'Upload', 'Verify', 'Approve', 'Pay', 'Renew'],
   },
+  'ai-automation': {
+    slug: 'ai-automation',
+    label: 'AI & automation',
+    audience: 'Teams buried in reading, sorting and replying',
+    headline: 'Let AI do the reading. Keep your people on the decisions.',
+    intro:
+      'Requests in the inbox, documents to check, forms to capture, the same questions answered every day. We put AI to work inside your process: it reads, sorts, checks and drafts, and a person approves anything that matters.',
+    today: [
+      'Someone reads every email and attachment and retypes what matters',
+      'Documents are checked by hand against the same rules every time',
+      'The same customer questions get answered over and over',
+      'Work waits in a queue until the one person who knows it is free',
+    ],
+    after: [
+      'Emails, PDFs and forms read for you, with unclear items flagged',
+      'Documents checked against your rules before a person looks',
+      'Replies and quotes drafted for a person to approve and send',
+      'An assistant that answers from your own documents and policies',
+    ],
+    flow: ['Arrives', 'AI reads', 'Checks', 'Drafts', 'Approve', 'Done'],
+  },
   operations: {
     slug: 'operations',
     label: 'Job cards & timesheets',
@@ -104,100 +125,87 @@ export const solutions = {
   },
 };
 
-export const offers = [
+// Pricing anchors. Confirm with Papa before publishing (website-direction-2026-12.md).
+export const STARTING_PRICE = 'R35,000';
+export const AUDIT_PRICE = 'R6,500';
+
+export const entryOffers = [
+  {
+    name: 'Quick estimate',
+    tag: 'Two minutes',
+    price: 'Free',
+    priceNote: 'a price range for your project, on screen',
+    features: [
+      'Answer six questions about your process',
+      'See a price range straight away',
+      'Email it to yourself if you want to keep it',
+    ],
+    to: '#estimate',
+    cta: 'Get an estimate',
+  },
   {
     name: 'Workflow Audit',
     tag: 'Start here',
-    price: 'R6,500',
-    priceNote: 'fixed · credited in full to your build within 60 days',
-    timeline: '1-2 weeks',
+    price: AUDIT_PRICE,
+    priceNote: 'Fixed fee, credited in full to your build within 60 days',
     features: [
       'Two working sessions, on-site or online',
       'Map of your current process and approval gates',
       'Cost of the current process in hours and rands',
-      'Recommended system scope',
       'Fixed quote with three options',
     ],
+    to: '/workflow-audit',
+    cta: 'Book a Workflow Audit',
     highlight: true,
   },
   {
-    name: 'Starter',
-    tag: 'One process',
-    price: 'from R35,000',
-    priceNote: 'setup · plus R3,500-R6,500 / month',
-    timeline: '3-5 weeks',
+    name: 'Systems',
+    tag: 'Built for your process',
+    price: `from ${STARTING_PRICE}`,
+    priceNote: 'fixed price, paid in milestones',
     features: [
-      'One workflow, up to ~10 users',
-      'Core modules plus light customisation',
-      'Import from your existing Excel files',
-      'Training and hosting included',
+      'One process live in weeks',
+      'Standard, hybrid or AI-led, whichever fits',
+      'Import from your existing spreadsheets',
+      'Hosting and support priced in your proposal',
     ],
-  },
-  {
-    name: 'Growth',
-    tag: 'Connected processes',
-    price: 'from R80,000',
-    priceNote: 'setup · plus R6,500-R12,000 / month',
-    timeline: '6-10 weeks',
-    features: [
-      '2-4 linked workflows, up to ~40 users',
-      'Multi-level approvals and dashboards',
-      'Document generation',
-      'One accounting integration (Xero, Sage)',
-    ],
-  },
-  {
-    name: 'Dedicated platform',
-    tag: 'Full build',
-    price: 'from R180,000',
-    priceNote: 'plus retainer from R12,000 / month',
-    timeline: '3-6 months, phased',
-    features: [
-      'Complex rules and multiple integrations',
-      'Hosted in your own cloud if required',
-      'Phased delivery with milestone payments',
-    ],
-  },
-];
-
-export const paymentModels = [
-  {
-    name: 'Own it',
-    body: 'Pay the setup in milestones (40% start, 40% go-live, 20% after 30 days live), then a monthly support fee.',
-    bestFor: 'Businesses with budget set aside, trusts with an approved budget',
-  },
-  {
-    name: 'Rent-to-own',
-    body: 'Spread the setup over 24 or 36 months, bundled with support. You own the system at the end of the term.',
-    bestFor: 'Most SMEs: nothing big upfront',
-  },
-  {
-    name: 'Managed subscription',
-    body: 'Lower setup and a higher monthly fee. We host and maintain everything, with an option to buy it out later.',
-    bestFor: 'Teams who just want it to work',
+    to: '/how-it-works',
+    cta: 'How we build',
   },
 ];
 
 export const pricingFaq = [
   {
+    q: 'Is the estimate a quote?',
+    a: 'No. It is a range based on what you tell us, so you know whether we are in your budget before anyone gets on a call. The fixed quote comes out of the Workflow Audit, once we have seen the process.',
+  },
+  {
     q: 'Why is there a fee for the audit?',
     a: 'Because the audit is real work with a real deliverable: a map of your process, what it costs you today, and a fixed quote. It is useful even if you never build with us. If you do, the full R6,500 is credited to your build.',
   },
   {
-    q: 'Do you charge per user?',
-    a: 'No. The monthly fee is flat. Adding a colleague should never be a budget conversation.',
+    q: 'How do we pay for the build?',
+    a: 'A fixed price, paid in milestones: usually 40% to start, 40% at go-live and 20% after 30 days live. You never pay for work you have not seen.',
   },
   {
-    q: 'What does the monthly fee cover?',
-    a: 'Hosting, backups, security updates, POPIA housekeeping (access logs, retention), support, and a small allowance of change hours every month. Bigger changes are quoted separately.',
+    q: 'Do you charge per user?',
+    a: 'No. You pay for the system and the support it needs. Adding a colleague should never be a budget conversation.',
+  },
+  {
+    q: 'What happens after launch?',
+    a: 'We host it, back it up, keep it secure and support it. That is priced in your proposal and sized to your system, so a small tool does not carry a big retainer.',
+  },
+  {
+    q: 'Does the AI make decisions for us?',
+    a: 'Only the ones you choose. By default AI reads, sorts, checks and drafts, and a person approves anything that goes to a customer or moves money. Every step is logged.',
   },
   {
     q: 'What if we have been burned by developers before?',
-    a: 'That is common, and fair. We work in milestones, can start with a 30-day pilot on your real data, and you do not pay the setup fee unless you continue.',
+    a: 'That is common, and fair. We work in milestones and can start with a small first phase on your real data, so you see it working before you commit to more.',
   },
   {
     q: 'Who owns the system?',
-    a: 'You do: immediately on the Own it model, or at the end of the term on Rent-to-own.',
+    a: 'You do, once it is paid for.',
   },
   {
     q: 'Where does our data live?',
@@ -208,7 +216,7 @@ export const pricingFaq = [
 export const notList = [
   { title: 'Not a form tool', body: 'A form tool collects data. We run the process behind it: the approvals, the documents, the payments.' },
   { title: 'Not an ERP project', body: 'No year-long implementation. One process live in weeks, shaped to how you work.' },
-  { title: 'Not per-user licences', body: 'Flat monthly. Your costs do not grow every time you hire.' },
+  { title: 'Not per-user licences', body: 'You pay for the system and the support it needs. Your costs do not grow every time you hire.' },
 ];
 
 export const signs = [
@@ -219,3 +227,52 @@ export const signs = [
   { title: 'People ask "which version is the latest?"', body: 'Multiple copies of the truth mean decisions are made on stale numbers.' },
   { title: 'Paper files hold personal information', body: 'Under POPIA you must know who accessed personal information and protect it. Filing cabinets cannot tell you that.' },
 ];
+
+// One problem, three fits. Illustrative companies, not clients.
+export const fitsProblem = {
+  label: 'One problem, three fits',
+  title: 'Quotes take three days. Every company fixes that differently.',
+  intro: 'Three made-up businesses with the same problem: requests come in by email, someone retypes them into a spreadsheet, and the quote waits for a manager. Each got a different system, because each works differently.',
+};
+
+export const fits = [
+  {
+    company: 'Company A',
+    who: 'A 12-person installer, about 40 quotes a month',
+    fit: 'Standard system',
+    why: 'Low volume and a team that likes control. They needed one price list and a proper approval step, not automation.',
+    built: ['Quote form built on their own spreadsheet', 'Approval when the margin drops', 'Every quote tracked to accepted'],
+    result: 'Quotes out the same day',
+  },
+  {
+    company: 'Company B',
+    who: 'A 35-person fabricator, about 150 quotes a month',
+    fit: 'Hybrid',
+    why: 'Volume was growing and two steps ate most of the time: retyping specs and chasing approvals. Only those two got automated.',
+    built: ['Specs pulled from emails into the quote for a person to check', 'Approvals and reminders on WhatsApp', 'Weekly pipeline report sent by itself'],
+    result: 'Half the admin hours',
+  },
+  {
+    company: 'Company C',
+    who: 'A 90-person distributor, about 600 requests a month',
+    fit: 'AI-led',
+    why: 'Most requests were simple repeat orders buried in a busy inbox. AI handles the routine ones and people handle the exceptions.',
+    built: ['AI reads every request and drafts the quote', 'Routine repeat orders approved in one tap', 'Unclear or large requests routed to a senior estimator'],
+    result: 'Routine quotes in under an hour',
+  },
+];
+
+// Fixed-fee personal websites. Confirm the price and terms with Papa before publishing.
+export const siteOffer = {
+  price: 'R2,000',
+  priceNote: 'once-off, paid upfront',
+  delivery: '2 to 3 working days',
+  includes: [
+    'A one-page website in one of three designs',
+    'Your bio, photo, services, links and a contact button',
+    'Works on phones first, fast to load',
+    'Set up on your own domain',
+    'Domain and hosting for the first year',
+    'One round of changes',
+  ],
+};

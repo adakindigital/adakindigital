@@ -1,5 +1,5 @@
+/* Buttons: full pill. Primary is ink (the hoodie), accent is brand cyan with ink text. */
 .ui-button {
-  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -7,77 +7,59 @@
   border-radius: var(--radius-pill);
   font-family: var(--font-heading);
   font-weight: 500;
-  letter-spacing: 0.01em;
+  white-space: nowrap;
   cursor: pointer;
   border: 1px solid transparent;
-  overflow: hidden;
-  isolation: isolate;
-  transition: transform 0.25s var(--ease-out-expo), box-shadow 0.25s ease, border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+  transition: transform 0.25s var(--ease-out-expo), background 0.2s ease, border-color 0.2s ease, box-shadow 0.25s ease, color 0.2s ease;
 }
-
-.ui-button::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  transform: translateY(101%);
-  transition: transform 0.45s var(--ease-out-expo);
-}
-
-.ui-button:hover::before { transform: translateY(0); }
+.ui-button > span { display: inline-flex; align-items: center; gap: 0.5rem; }
 .ui-button:hover { transform: translateY(-2px); }
 .ui-button:active { transform: translateY(0) scale(0.98); }
-.ui-button:focus-visible { outline: 2px solid var(--color-primary-light); outline-offset: 3px; }
-.ui-button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
-.ui-button:disabled::before { transform: translateY(101%); }
+.ui-button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
-.ui-button--sm { padding: 0.55rem 1.1rem; font-size: 0.85rem; }
-.ui-button--md { padding: 0.85rem 1.6rem; font-size: 0.95rem; }
-.ui-button--lg { padding: 1.05rem 2rem; font-size: 1.05rem; }
+.ui-button--sm { padding: 0.55rem 1.05rem; font-size: 0.9rem; }
+.ui-button--md { padding: 0.8rem 1.45rem; font-size: 0.98rem; }
+.ui-button--lg { padding: 0.95rem 1.8rem; font-size: 1.05rem; }
 
-.ui-button--primary { background: var(--color-primary); color: var(--bg-dark); box-shadow: 0 0 0 0 var(--border-glow); }
-.ui-button--primary::before { background: var(--color-primary-light); }
-.ui-button--primary:hover { box-shadow: 0 10px 30px -10px var(--border-glow); }
+.ui-button--primary { background: var(--ink); color: #fff; box-shadow: 0 10px 24px -14px rgba(13, 27, 33, 0.7); }
+.ui-button--primary:hover { background: #1b2f37; box-shadow: 0 16px 30px -14px rgba(13, 27, 33, 0.7); }
 
-.ui-button--ghost { background: transparent; color: var(--text-primary); border-color: var(--border-color); }
-.ui-button--ghost::before { background: rgba(73, 198, 229, 0.1); }
-.ui-button--ghost:hover { border-color: var(--border-glow); color: var(--color-primary-light); }
+.ui-button--accent { background: var(--accent); color: var(--ink); }
+.ui-button--accent:hover { background: #5fd0ec; box-shadow: 0 14px 28px -16px rgba(26, 167, 204, 0.9); }
 
-.ui-button--dark { background: var(--bg-dark); color: var(--text-primary); }
-.ui-button--dark::before { background: #12222a; }
+.ui-button--ghost { background: var(--surface); color: var(--ink); border-color: var(--line-strong); }
+.ui-button--ghost:hover { border-color: var(--ink); }
 
+.ui-button--link { padding-left: 0; padding-right: 0; background: none; color: var(--accent-ink); border-radius: 0; }
+.ui-button--link:hover { transform: none; color: var(--ink); }
 
-
+/* Fields: label above, message below, 12px radius. */
 .ui-field { display: flex; flex-direction: column; gap: 0.45rem; }
-.ui-field__label { font-size: 0.85rem; font-weight: 500; color: var(--text-primary); }
+.ui-field__label { font-size: 0.9rem; font-weight: 500; color: var(--ink); }
 .ui-field__control {
   display: flex;
   align-items: center;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--border-subtle);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius-md);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-.ui-field__control:hover { border-color: rgba(73, 198, 229, 0.3); }
-.ui-field__control:focus-within { border-color: var(--color-primary); box-shadow: 0 0 0 4px rgba(73, 198, 229, 0.12); background: rgba(73, 198, 229, 0.04); }
-.ui-field--error .ui-field__control { border-color: #f87171; box-shadow: 0 0 0 4px rgba(248, 113, 113, 0.12); }
+.ui-field__control:hover { border-color: #9fb3ba; }
+.ui-field__control:focus-within { border-color: var(--accent-deep); box-shadow: 0 0 0 4px var(--accent-soft); }
+.ui-field--error .ui-field__control { border-color: var(--danger); box-shadow: 0 0 0 4px #fde8e6; }
 .ui-field__input, .ui-field__control select {
   flex: 1;
   min-width: 0;
   background: transparent;
   border: 0;
   outline: 0;
-  color: var(--text-primary);
+  color: var(--ink);
   font: inherit;
-  padding: 0.8rem 0.9rem;
+  padding: 0.78rem 0.95rem;
 }
-.ui-field__control select option { background: var(--bg-card); }
-.ui-field__affix { padding: 0 0.85rem; color: var(--text-secondary); font-family: var(--font-mono); font-size: 0.8rem; }
-.ui-field__message { font-size: 0.78rem; color: var(--text-secondary); }
-.ui-field__message--error { color: #fca5a5; animation: field-shake 0.3s ease; }
-
-@keyframes field-shake {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-3px); }
-  75% { transform: translateX(3px); }
-}
+.ui-field__input::placeholder { color: #7d8f96; }
+.ui-field__control select { appearance: none; cursor: pointer; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 20px) 52%, calc(100% - 15px) 52%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 2.4rem; }
+textarea.ui-field__input { resize: vertical; min-height: 6rem; }
+.ui-field__affix { padding: 0 0.9rem; color: var(--muted); font-size: 0.85rem; }
+.ui-field__message { font-size: 0.82rem; color: var(--muted); }
+.ui-field__message--error { color: var(--danger); }

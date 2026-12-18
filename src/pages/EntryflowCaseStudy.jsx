@@ -11,8 +11,8 @@ gsap.registerPlugin(ScrollTrigger);
 const features = [
   {
     icon: <FiZap />,
-    title: 'Cinematic Experience',
-    desc: 'Full-screen, immersive survey flows that captivate respondents and drive completion rates.'
+    title: 'One question at a time',
+    desc: 'Full-screen survey flows that are easy on a phone, so more people finish them.'
   },
   {
     icon: <FiLayers />,
@@ -97,8 +97,8 @@ const EntryflowCaseStudy = () => {
             </h1>
 
             <p className="cs-tagline animate-in">
-              The most elegant way to collect data.<br />
-              Designed for events. Built for professionals.
+              Registration, check-in and surveys for events, in one place.<br />
+              Built and run by Adakin.
             </p>
 
             <div className="cs-hero-cta animate-in">
@@ -138,13 +138,13 @@ const EntryflowCaseStudy = () => {
               <span className="section-label">The Challenge</span>
               <h2>Surveys shouldn't feel like paperwork</h2>
               <p>
-                Traditional form builders create functional but forgettable experiences.
-                Event organizers needed a way to collect attendee data that matched the
-                quality of their events. Professional, engaging, and memorable.
+                Event organisers were collecting attendee details on clipboards, in
+                generic form builders and in spreadsheets, then retyping them at the door
+                and again for the report afterwards.
               </p>
               <p>
-                We built Entryflow from scratch as a response to this gap: a platform
-                where every interaction is designed to delight, not just collect.
+                We built Entryflow so the details are captured once, on the guest's own phone,
+                and flow through to check-in, name tags and the post-event survey.
               </p>
             </div>
             <div className="cs-stats">
@@ -166,7 +166,7 @@ const EntryflowCaseStudy = () => {
           {/* Features */}
           <div className="cs-section">
             <span className="section-label">Core Features</span>
-            <h2>Built for serious data collection</h2>
+            <h2>What it does</h2>
             <div className="cs-features-grid">
               {features.map((feature, index) => (
                 <div key={index} className="cs-feature-card">
@@ -209,8 +209,8 @@ const EntryflowCaseStudy = () => {
 
           {/* CTA */}
           <div className="cs-section cs-final-cta">
-            <h2>Ready to transform your data collection?</h2>
-            <p>Start creating cinematic survey experiences today.</p>
+            <h2>Want something like this for your process?</h2>
+            <p>We build the same way for quoting, applications and job cards.</p>
             <div className="cs-cta-buttons">
               <a
                 href="https://www.entryflow.co.za"

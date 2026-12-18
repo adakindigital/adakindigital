@@ -83,7 +83,7 @@ const LeadForm = ({ source, submitLabel, showProcess = true, messageLabel = 'Any
       <Field label={messageLabel} id={`${source}-message`}>
         <textarea id={`${source}-message`} className="ui-field__input" rows={4} value={values.message} onChange={update('message')} />
       </Field>
-      {state === 'error' && <p className="calc-lead__error" role="alert"><PiWarningCircleBold aria-hidden="true" /> That did not go through. Try again, or email hello@adakindigital.co.za.</p>}
+      {state === 'error' && <p className="calc-lead__error" role="alert"><PiWarningCircleBold aria-hidden="true" /> That did not go through. Try again, or email hello@adakindigital.com.</p>}
       <Button type="submit" disabled={state === 'submitting'}>
         {state === 'submitting' ? <><PiSpinnerGap className="spin" aria-hidden="true" /> Sending</> : submitLabel}
       </Button>

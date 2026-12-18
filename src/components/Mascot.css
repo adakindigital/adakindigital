@@ -1,0 +1,12 @@
+.mascot { display: block; width: 100%; height: auto; user-select: none; filter: drop-shadow(0 22px 24px rgba(13, 52, 66, 0.16)); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Rise: the robot steps up into place the first time it is seen. */
+  .reveal .mascot--rise, .mascot--rise.reveal { transform: translateY(18px); opacity: 0; transition: transform 0.9s var(--ease-spring), opacity 0.5s ease; }
+  .reveal.is-visible .mascot--rise, .mascot--rise.reveal.is-visible { transform: none; opacity: 1; }
+  .mascot--hover { transition: transform 0.5s var(--ease-spring); }
+  *:hover > .mascot--hover { transform: translateY(-6px) rotate(-2deg); }
+  .mascot--bob { animation: mascot-bob 5s ease-in-out infinite; }
+}
+
+@keyframes mascot-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }

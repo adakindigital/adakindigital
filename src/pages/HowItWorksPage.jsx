@@ -24,7 +24,8 @@ const HowItWorksPage = () => (
   <>
     <PageHero
       title="Your process, rebuilt as software. In weeks, not quarters."
-      intro="We do not sell you a product and ask you to adapt. We map how your team works, then assemble a system that works the same way."
+      intro="We map how your team works, then assemble a system that works the same way. Nobody has to learn a new process."
+      mascot="hologram"
     >
       <Button to="/workflow-audit">Book a Workflow Audit</Button>
     </PageHero>
@@ -43,12 +44,11 @@ const HowItWorksPage = () => (
       </div>
     </section>
 
-    <section className="page-section page-section--card">
+    <section className="page-section page-section--tint">
       <div className="container hiw-core">
         <div className="hiw-core__text reveal">
           <h2>Why it is faster, and costs less, than a typical custom build.</h2>
           <p className="page-lede">Every system starts on Adakin Core: a library of tested modules we have already built and run. Most of your system is configuration. Only the parts unique to your business are written from scratch, so you get the fit of custom software without paying for the foundations again.</p>
-          <img className="hiw-core__mascot" src={`${import.meta.env.BASE_URL}brand/mascot-hologram.png`} alt="The Adakin mascot pointing at a holographic screen" loading="lazy" />
         </div>
         <ul className="hiw-core__grid">
           {coreModules.map((module, index) => (
@@ -63,7 +63,7 @@ const HowItWorksPage = () => (
 
     <section className="page-section">
       <div className="container">
-        <h2 className="reveal">What we promise.</h2>
+        <h2 className="reveal">What we promise</h2>
         <div className="hiw-promises">
           {promises.map((promise) => (
             <div key={promise.title} className="hiw-promise reveal">

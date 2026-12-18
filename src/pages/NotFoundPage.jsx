@@ -3,7 +3,7 @@ import PageHero from '../components/page/PageHero';
 import Button from '../components/shell/Button';
 
 const NotFoundPage = () => (
-  <PageHero title="This page does not exist." intro="It may have moved in the redesign.">
+  <PageHero title="Nothing here." intro="This page may have moved. Everything we do starts from the home page." mascot="peek">
     <Button to="/">Go to the home page</Button>
   </PageHero>
 );
