@@ -8,7 +8,7 @@ import useReveal from './hooks/useReveal';
 import { captureReferral } from './lib/referral';
 import HomePage from './pages/HomePage';
 import SystemsPage from './pages/SystemsPage';
-import AppsPage from './pages/AppsPage';
+import PlatformsPage from './pages/PlatformsPage';
 import HowItWorksPage from './pages/HowItWorksPage';
 import SolutionPage from './pages/SolutionPage';
 import PricingPage from './pages/PricingPage';
@@ -55,7 +55,8 @@ function AppContent() {
           <Route path="/solutions/:slug" element={<SolutionPage />} />
           <Route path="/pricing" element={<PricingPage />} />
           <Route path="/systems" element={<SystemsPage />} />
-          <Route path="/apps" element={<AppsPage />} />
+          <Route path="/platforms" element={<PlatformsPage />} />
+          <Route path="/apps" element={<PlatformsPage />} />
           <Route path="/sites" element={<SitesPage />} />
           <Route path="/websites" element={<SitesPage />} />
           <Route path="/workflow-audit" element={<WorkflowAuditPage />} />

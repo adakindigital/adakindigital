@@ -22,7 +22,7 @@ const PricingPage = () => {
     <>
       <PageHero
         title="What things cost"
-        intro="Websites have one fixed price. Apps and business systems are priced per project, and you can see a range before you talk to anyone. Prices exclude VAT."
+        intro="Websites have one fixed price. Platforms and business systems are priced per project, and you can see a range before you talk to anyone. Prices exclude VAT."
         mascot="palm"
       />
 
@@ -34,8 +34,8 @@ const PricingPage = () => {
             <span className="price-door__note">once-off, live in {siteOffer.delivery}</span>
             <span className="price-door__go">Websites <PiArrowRight aria-hidden="true" /></span>
           </Link>
-          <Link to="/apps#idea" className="price-door reveal" style={{ '--index': 1 }}>
-            <span className="price-door__what">An app</span>
+          <Link to="/platforms#idea" className="price-door reveal" style={{ '--index': 1 }}>
+            <span className="price-door__what">An online platform</span>
             <span className="price-door__figure">Quoted</span>
             <span className="price-door__note">a rough range within two working days</span>
             <span className="price-door__go">Tell us your idea <PiArrowRight aria-hidden="true" /></span>

@@ -7,7 +7,8 @@ import './pages.css';
 
 const needs = {
   website: 'A website',
-  app: 'An app',
+  platform: 'An online platform',
+  app: 'An online platform',
   system: 'A system for my business',
   ai: 'AI or automation',
   other: 'Not sure yet',
@@ -19,7 +20,7 @@ const ContactPage = () => {
 
   return (
     <>
-      <PageHero title="Tell us what you need" intro="A website, an app, a system for your business, or just a question. We reply within one working day." mascot="wave" />
+      <PageHero title="Tell us what you need" intro="A website, an online platform, a system for your business, or just a question. We reply within one working day." mascot="wave" />
       <section className="page-section">
         <div className="container calc-lead__inner">
           <div className="contact-routes reveal">
@@ -31,7 +32,7 @@ const ContactPage = () => {
           <LeadForm
             source="website-contact"
             submitLabel="Send message"
-            options={Object.values(needs)}
+            options={[...new Set(Object.values(needs))]}
             optionsLabel="What do you need?"
             defaultOption={preset}
             companyOptional

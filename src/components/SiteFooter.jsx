@@ -9,7 +9,7 @@ const SiteFooter = () => {
   const year = new Date().getFullYear();
   const { pathname } = useLocation();
   // Pages that end on their own ask (a form or a price band) skip the footer one.
-  const ownAsk = ['/sites', '/websites', '/apps', '/systems', '/contact', '/workflow-audit'];
+  const ownAsk = ['/sites', '/websites', '/platforms', '/apps', '/systems', '/contact', '/workflow-audit'];
   // Business-system pages get the audit ask; everything else gets the general one.
   const systemsFamily = ['/solutions', '/how-it-works', '/pricing', '/demo', '/calculator', '/insights', '/case-study'];
   const showCta = !ownAsk.includes(pathname);
@@ -48,13 +48,13 @@ const SiteFooter = () => {
         <div className="site-footer__grid">
           <div className="site-footer__brand">
             <Link to="/" className="site-footer__name"><span className="brand-mark" aria-hidden="true" /> Adakin Digital</Link>
-            <p>Websites, apps and business systems, designed, built and looked after by one South African team.</p>
+            <p>Websites, online platforms and business systems, designed, built and looked after by one South African team.</p>
             <a className="site-footer__mail" href="mailto:hello@adakindigital.com">hello@adakindigital.com</a>
           </div>
           <nav aria-label="What we build">
             <p className="site-footer__heading">What we build</p>
             <Link to="/sites">Websites</Link>
-            <Link to="/apps">Apps</Link>
+            <Link to="/platforms">Platforms</Link>
             <Link to="/systems">Business systems</Link>
             {Object.values(solutions).map((solution) => (
               <Link key={solution.slug} to={`/solutions/${solution.slug}`}>{solution.label}</Link>

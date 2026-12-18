@@ -14,7 +14,7 @@ const img = (path) => `${import.meta.env.BASE_URL}${path}`;
 const steps = [
   { icon: PiChatCircleText, title: 'You tell us', body: 'A call or a short form. No tech words needed.' },
   { icon: PiPencilSimpleLine, title: 'We design it', body: 'You see how it will look and work before we build.' },
-  { icon: PiRocketLaunch, title: 'We build and launch', body: 'Live on the web, in the app store, or on your team’s screens.' },
+  { icon: PiRocketLaunch, title: 'We build and launch', body: 'Live on your own domain, or on your team’s screens.' },
   { icon: PiWrench, title: 'We keep it running', body: 'Hosting, updates and fixes, by the same people.' },
 ];
 
@@ -37,7 +37,7 @@ const HomePage = () => (
       <div className="container land-hero__grid">
         <div className="land-hero__copy">
           <h1>We build software.</h1>
-          <p>Websites, apps and business systems for South African people and companies, designed, built and looked after by one team.</p>
+          <p>Websites, online platforms and business systems for South African people and companies, designed, built and looked after by one team.</p>
           <div className="land-hero__actions">
             <Button href="#build" size="lg">See what we build</Button>
             <Button to="/contact" variant="ghost" size="lg">Tell us what you need</Button>
@@ -74,17 +74,17 @@ const HomePage = () => (
             </div>
           </Link>
 
-          <Link to="/apps" className="door door--app reveal" style={{ '--index': 1 }}>
+          <Link to="/platforms" className="door door--app reveal" style={{ '--index': 1 }}>
             <div className="door__visual door__visual--phones">
               <PhoneFrame src={img('work/trinity-sessions-m.webp')} alt="Trinity Healing Room's sessions, on a phone" className="door__phone door__phone--back" />
               <PhoneFrame src={img('work/trinity-home-m.webp')} alt="Trinity Healing Room's booking platform, on a phone" className="door__phone" />
             </div>
             <div className="door__copy">
-              <h3>An app or platform</h3>
+              <h3>An online platform</h3>
               <p>Something your customers sign in to, book and pay through. Like the booking platform we built and run for Trinity Healing Room.</p>
               <div className="door__foot">
                 <span className="door__price">Priced per project</span>
-                <span className="door__go">Apps <PiArrowRight aria-hidden="true" /></span>
+                <span className="door__go">Platforms <PiArrowRight aria-hidden="true" /></span>
               </div>
             </div>
           </Link>
@@ -121,7 +121,7 @@ const HomePage = () => (
       <div className="container land-work__grid">
         <div className="land-work__copy">
           <h2 className="reveal">Real work, live now</h2>
-          <Link className="work-card reveal" to="/apps#trinity">
+          <Link className="work-card reveal" to="/platforms#trinity">
             <img src={img('work/trinity-mark.webp')} alt="" width="64" height="64" />
             <div>
               <h3>Trinity Healing Room <PiArrowRight aria-hidden="true" /></h3>

@@ -6,21 +6,21 @@ import {
 import Button from '../components/shell/Button';
 import Mascot from '../components/Mascot';
 import LeadForm from '../components/LeadForm';
-import './AppsPage.css';
+import './PlatformsPage.css';
 
 const img = (path) => `${import.meta.env.BASE_URL}${path}`;
 
 const journey = [
   { icon: PiLightbulb, title: 'Idea', body: 'We work out what the first version must do, and what can wait.' },
   { icon: PiPencilSimpleLine, title: 'Design', body: 'You click through the screens before any code is written.' },
-  { icon: PiCode, title: 'Build', body: 'Weekly previews on your own phone.' },
-  { icon: PiStorefront, title: 'Launch', body: 'We handle the Google Play and App Store listings.' },
+  { icon: PiCode, title: 'Build', body: 'A preview you can click through every week.' },
+  { icon: PiStorefront, title: 'Launch', body: 'Live on your own domain, with payments and email set up.' },
   { icon: PiShieldCheck, title: 'Run', body: 'Hosting, updates and fixes once people are using it.' },
 ];
 
 const included = [
-  { icon: PiDeviceMobile, label: 'Android and iPhone' },
-  { icon: PiBrowser, label: 'Web app' },
+  { icon: PiDeviceMobile, label: 'Works on any phone' },
+  { icon: PiBrowser, label: 'Bookings and calendars' },
   { icon: PiUserCircle, label: 'Sign-in and accounts' },
   { icon: PiCreditCard, label: 'Payments' },
   { icon: PiChartBar, label: 'Admin dashboard' },
@@ -29,14 +29,14 @@ const included = [
 
 const stages = ['Just an idea', 'I have designs or a plan', 'Something already exists'];
 
-const AppsPage = () => {
+const PlatformsPage = () => {
   return (
     <>
       <section className="apps-hero">
         <div className="container apps-hero__grid">
           <div className="apps-hero__copy">
-            <h1>Apps and platforms people actually use</h1>
-            <p>We design, build, launch and run the software your customers sign in to, on phones and on the web.</p>
+            <h1>Platforms your customers sign in to</h1>
+            <p>Bookings, payments, accounts and dashboards on the web, designed, built and run by us.</p>
             <div className="apps-hero__actions">
               <Button href="#idea" size="lg">Tell us your idea</Button>
               <Button href="#trinity" variant="ghost" size="lg">See our work</Button>
@@ -54,7 +54,7 @@ const AppsPage = () => {
 
       <section className="apps-journey">
         <div className="container">
-          <h2 className="reveal">From idea to the app store</h2>
+          <h2 className="reveal">From idea to launch</h2>
           <ol className="journey">
             {journey.map((step, index) => (
               <li key={step.title} className="journey__step reveal" style={{ '--index': index }}>
@@ -107,16 +107,16 @@ const AppsPage = () => {
         <div className="container apps-idea__grid">
           <div className="apps-idea__intro">
             <h2 className="reveal">Tell us your idea</h2>
-            <p className="reveal">A few lines is enough. Every app is priced on its own, so we reply within two working days with questions and a rough range.</p>
+            <p className="reveal">A few lines is enough. Every platform is priced on its own, so we reply within two working days with questions and a rough range.</p>
             <div className="apps-idea__mascot reveal"><Mascot pose="arms" /></div>
           </div>
           <LeadForm
-            source="website-apps"
+            source="website-platforms"
             submitLabel="Send my idea"
             options={stages}
             optionsLabel="Where are you with it?"
             companyOptional
-            messageLabel="What should the app do?"
+            messageLabel="What should it do?"
           />
         </div>
       </section>
@@ -124,4 +124,4 @@ const AppsPage = () => {
   );
 };
 
-export default AppsPage;
+export default PlatformsPage;

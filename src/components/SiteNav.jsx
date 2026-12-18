@@ -36,7 +36,7 @@ const SiteNav = () => {
 
         <div className="site-nav__links">
           <NavLink to="/sites" className="site-nav__link">Websites</NavLink>
-          <NavLink to="/apps" className="site-nav__link">Apps</NavLink>
+          <NavLink to="/platforms" className="site-nav__link">Platforms</NavLink>
           <div className="site-nav__dropdown">
             <button className={`site-nav__link site-nav__trigger ${inSystems ? 'active' : ''}`} aria-haspopup="true">
               Business systems <PiCaretDown aria-hidden="true" />
@@ -80,7 +80,7 @@ const SiteNav = () => {
       <div className="site-nav__mobile" aria-hidden={!isMenuOpen}>
         <p className="site-nav__group">What we build</p>
         <NavLink to="/sites">Websites</NavLink>
-        <NavLink to="/apps">Apps</NavLink>
+        <NavLink to="/platforms">Platforms</NavLink>
         <NavLink to="/systems">Business systems</NavLink>
         <p className="site-nav__group">Business systems</p>
         {Object.values(solutions).map((solution) => (
