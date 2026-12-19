@@ -3,7 +3,7 @@
 @media (prefers-reduced-motion: no-preference) {
   /* Rise: the robot steps up into place the first time it is seen. */
   .reveal .mascot--rise, .mascot--rise.reveal { transform: translateY(18px); opacity: 0; transition: transform 0.9s var(--ease-spring), opacity 0.5s ease; }
-  .reveal.is-visible .mascot--rise, .mascot--rise.reveal.is-visible { transform: none; opacity: 1; }
+  .reveal[data-revealed] .mascot--rise, .mascot--rise.reveal[data-revealed] { transform: none; opacity: 1; }
   .mascot--hover { transition: transform 0.5s var(--ease-spring); }
   *:hover > .mascot--hover { transform: translateY(-6px) rotate(-2deg); }
   .mascot--bob { animation: mascot-bob 5s ease-in-out infinite; }

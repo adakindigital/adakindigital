@@ -71,7 +71,7 @@ const LeadForm = ({
         <Mascot pose="thumbs" decorative className="calc-lead__done-mascot" />
         <div>
           <strong>{state === 'success' ? `Thanks${values.name.trim() ? `, ${values.name.trim().split(' ')[0]}` : ''}. We have it.` : 'Preview build: nothing was sent.'}</strong>
-          <p>{state === 'success' ? `Tyler or Papa will reply ${contact.replyPromise}, to ${values.email.trim()}.` : 'This preview is not connected to the lead system yet.'}</p>
+          <p>{state === 'success' ? `We will reply ${contact.replyPromise}, to ${values.email.trim()}.` : 'This preview is not connected to the lead system yet.'}</p>
           {state === 'success' && <p className="calc-lead__next">In a hurry? <a href={whatsappLink(source.replace('website-', ''))} target="_blank" rel="noreferrer">WhatsApp us</a> and mention your name.</p>}
         </div>
       </div>

@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { PiEnvelopeSimple, PiWhatsappLogo, PiPhone } from 'react-icons/pi';
 import PageHero from '../components/page/PageHero';
 import LeadForm from '../components/LeadForm';
-import Founders from '../components/Founders';
+import Team from '../components/Team';
 import { whatsappLink } from '../lib/whatsapp';
 import './pages.css';
 
@@ -42,7 +42,7 @@ const ContactPage = () => {
           />
         </div>
       </section>
-      <Founders page="contact" title="Who reads your message" intro="Not a sales team. One of us reads it and replies, usually the same working day." />
+      <Team page="contact" title="Who reads your message" intro="Not a sales team. One of us reads it and replies, usually the same working day." />
     </>
   );
 };

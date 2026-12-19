@@ -5,7 +5,7 @@ import {
   PiFileText, PiMicrosoftExcelLogo, PiWhatsappLogo, PiCheckBold, PiSparkle,
 } from 'react-icons/pi';
 import Button from '../components/shell/Button';
-import Founders from '../components/Founders';
+import Team from '../components/Team';
 import Mascot from '../components/Mascot';
 import { STARTING_PRICE, siteOffer } from '../content/site';
 import './HomePage.css';
@@ -144,7 +144,7 @@ const HomePage = () => (
       </div>
     </section>
 
-    <Founders page="home" />
+    <Team page="home" />
 
     <section className="land-steps">
       <div className="container">

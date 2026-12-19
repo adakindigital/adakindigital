@@ -36,8 +36,8 @@
 .sys-converge__system strong { display: block; font-family: var(--font-heading); font-weight: 600; color: #fff; }
 .sys-converge__system span:not(.brand-mark) { font-size: 0.84rem; color: #a9bcc3; }
 @media (prefers-reduced-motion: no-preference) {
-  .sys-converge__band.is-visible .sys-converge__sources li { animation: chip-settle 0.6s var(--ease-spring) both; animation-delay: calc(var(--index) * 90ms + 0.2s); }
-  .sys-converge__band.is-visible .sys-converge__system { animation: chip-settle 0.7s var(--ease-spring) 0.7s both; }
+  .sys-converge__band[data-revealed] .sys-converge__sources li { animation: chip-settle 0.6s var(--ease-spring) both; animation-delay: calc(var(--index) * 90ms + 0.2s); }
+  .sys-converge__band[data-revealed] .sys-converge__system { animation: chip-settle 0.7s var(--ease-spring) 0.7s both; }
 }
 @keyframes chip-settle { from { opacity: 0; transform: translateY(10px) scale(0.96); } to { opacity: 1; transform: none; } }
 

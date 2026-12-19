@@ -1,0 +1,14 @@
+.team { padding: clamp(56px, 8vw, 96px) 0 clamp(8px, 2vw, 24px); }
+.team__inner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+.team h2 { margin-bottom: 0.6rem; }
+.team__intro { color: var(--ink-soft); max-width: 40ch; margin-bottom: 1.6rem; }
+.team__photo { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius-lg, 18px); border: 1px solid var(--line); background: var(--surface-tint); }
+.team__chat { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.3rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-weight: 500; text-decoration: none; transition: border-color 0.2s ease, transform 0.2s ease; }
+.team__chat svg { color: #1f9d55; font-size: 1.2rem; }
+.team__chat:hover { border-color: var(--accent-ink); transform: translateY(-1px); }
+.team__chat:active { transform: translateY(0) scale(0.98); }
+
+@media (max-width: 720px) {
+  .team__inner { grid-template-columns: 1fr; }
+  .team__photo { order: -1; }
+}

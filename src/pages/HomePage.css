@@ -67,10 +67,10 @@
 .mini-system span:not(.brand-mark) { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; color: #c9d8dd; }
 .mini-system span svg { color: var(--accent); }
 @media (prefers-reduced-motion: no-preference) {
-  .door--system.is-visible .mini-sources li { animation: hero-in 0.6s var(--ease-out-expo) both; }
-  .door--system.is-visible .mini-sources li:nth-child(2) { animation-delay: 0.1s; }
-  .door--system.is-visible .mini-sources li:nth-child(3) { animation-delay: 0.2s; }
-  .door--system.is-visible .mini-system { animation: hero-in 0.7s var(--ease-spring) 0.35s both; }
+  .door--system[data-revealed] .mini-sources li { animation: hero-in 0.6s var(--ease-out-expo) both; }
+  .door--system[data-revealed] .mini-sources li:nth-child(2) { animation-delay: 0.1s; }
+  .door--system[data-revealed] .mini-sources li:nth-child(3) { animation-delay: 0.2s; }
+  .door--system[data-revealed] .mini-system { animation: hero-in 0.7s var(--ease-spring) 0.35s both; }
 }
 
 /* Real work */

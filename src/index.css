@@ -129,7 +129,7 @@ p { color: var(--muted); text-wrap: pretty; }
 /* Scroll reveal. Motivation: sections arrive in reading order. */
 @media (prefers-reduced-motion: no-preference) {
   .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo); transition-delay: calc(var(--index, 0) * 70ms); }
-  .reveal.is-visible { opacity: 1; transform: none; }
+  .reveal[data-revealed] { opacity: 1; transform: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

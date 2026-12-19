@@ -2,13 +2,15 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
 // Fades in every `.reveal` element as it scrolls into view; re-runs on route change.
+// Marks with an attribute, not a class: React rewrites className on re-render (e.g. a
+// card toggling is-active), which would drop a class added here and hide the element.
 export default function useReveal() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const elements = document.querySelectorAll('.reveal:not(.is-visible)');
+    const elements = document.querySelectorAll('.reveal:not([data-revealed])');
     if (!('IntersectionObserver' in window)) {
-      elements.forEach((element) => element.classList.add('is-visible'));
+      elements.forEach((element) => element.setAttribute('data-revealed', ''));
       return undefined;
     }
 
@@ -16,7 +18,7 @@ export default function useReveal() {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
+            entry.target.setAttribute('data-revealed', '');
             observer.unobserve(entry.target);
           }
         });

@@ -305,9 +305,6 @@ export const contact = {
   replyPromise: 'the same working day',
 };
 
-// The two people a visitor deals with. Photos go in public/team/ once taken;
-// until then each card shows initials. Roles and lines to be confirmed with Papa and Tyler.
-export const founders = [
-  { name: 'Tyler Adams', initials: 'TA', role: 'Co-founder', line: 'Usually your first call. Scope, price and timelines.', photo: null },
-  { name: 'Papa Mabotja', initials: 'PM', role: 'Co-founder', line: 'Designs and builds what we ship. Ask him how it will work.', photo: null },
-];
+// One team photo, no names: names come after first contact (Papa, 2026-12-19).
+// The section stays hidden until the photo is in public/team/ and named here.
+export const team = { photo: null, alt: 'The Adakin Digital team' };
